@@ -1,0 +1,24 @@
+{"_note": "Only substitutions with a source the authors opened and read are approved. Quantities are as stated by the sources (US household measures), converted with the conversion table in ingredients.json (assumptions flagged). A substitute is valid only for the listed contexts.",
+ "substitutions": [
+  {"id": "sub_egg_banana", "ingredient": "ing_egg", "replacements": [{"ing": "ing_banana", "ml_per_unit": 59.0, "note": "1/4 cup mashed ripe banana per large egg"}], "contexts": ["ctx_quick_bread"], "status": "approved",
+   "function": "moisture and binding", "sources": ["src_ncsu_egg", "src_uaex_egg", "src_illinois_subs"],
+   "limitations": "Definite banana flavour (NC State). Sources describe it for cakes, cupcakes, muffins and brownies; they do not document it for pancakes, where leavening is needed."},
+  {"id": "sub_egg_applesauce", "ingredient": "ing_egg", "replacements": [{"ing": "ing_apple_sauce", "ml_per_unit": 59.0, "note": "1/4 cup unsweetened applesauce per large egg"}], "contexts": ["ctx_quick_bread"], "status": "approved",
+   "function": "moisture and binding", "sources": ["src_ncsu_egg", "src_uaex_egg", "src_illinois_subs"],
+   "limitations": "Sweeter, chewier, denser product with a slight fruit flavour (NC State). Use unsweetened applesauce."},
+  {"id": "sub_egg_flax", "ingredient": "ing_egg", "replacements": [{"ing": "ing_flaxseed", "ml_per_unit": 15.0, "note": "1 tablespoon ground flax per egg"}, {"ing": "ing_water", "ml_per_unit": 45.0, "note": "3 tablespoons hot water per egg"}], "contexts": ["ctx_pancake", "ctx_quick_bread"], "status": "approved",
+   "function": "binding", "sources": ["src_ncsu_egg", "src_uaex_egg", "src_illinois_subs"],
+   "limitations": "Mix the ground flax with the water and rest 5 minutes first. NC State lists flax among the options for pancakes and quick breads that need leavening, and notes these substitutes tend to give a denser product. Use ground flax."},
+  {"id": "sub_butter_oil", "ingredient": "ing_butter", "replacements": [{"ing": "ing_oil_rapeseed", "volume_ratio": 0.875, "note": "7/8 cup oil per 1 cup butter"}], "contexts": ["ctx_melted_butter"], "status": "approved",
+   "function": "fat", "sources": ["src_purdue_hhs784", "src_ucanr_subs"],
+   "limitations": "Only where the recipe uses melted butter (UC ANR). Loses the butter flavour. Purdue adds 1/2 teaspoon salt when the butter is unsalted, which the recipes here already season."},
+  {"id": "sub_sugar_brown", "ingredient": "ing_sugar", "replacements": [{"ing": "ing_sugar_brown", "volume_ratio": 1.0, "note": "1 cup firmly packed brown sugar per 1 cup white sugar"}], "contexts": ["ctx_batter_baking"], "status": "approved",
+   "function": "sweetener", "sources": ["src_purdue_hhs784"],
+   "limitations": "Adds a molasses flavour and a slightly darker colour; packed brown sugar is denser than the volume assumption used here."}
+ ],
+ "contributions_fixture": [
+  {"id": "con_demo_banana_pancake", "label": "DEMO FIXTURE (synthetic, for testing the review flow)", "ingredient": "ing_egg", "replacements": [{"ing": "ing_banana", "ml_per_unit": 59.0, "note": "1/4 cup mashed ripe banana per large egg"}], "contexts": ["ctx_pancake"], "function": "moisture and binding",
+   "evidence_note": "Same sources as the approved cake/muffin entry; pancakes are not named there. A reviewer must decide whether that is enough.", "sources": ["src_ncsu_egg", "src_illinois_subs"]},
+  {"id": "con_demo_milk_oat", "label": "DEMO FIXTURE (synthetic, for testing the review flow)", "ingredient": "ing_milk_semi", "replacements": [{"ing": "ing_milk_oat", "volume_ratio": 1.0, "note": "1 : 1 by volume"}], "contexts": ["ctx_batter_baking"], "function": "liquid",
+   "evidence_note": "No source attached. Should be rejected or sent back until evidence is added.", "sources": []}
+ ]}

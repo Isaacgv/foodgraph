@@ -1,0 +1,625 @@
+{
+ "_note": "Canonical ingredients. ciqual = CIQUAL 2025 alim_code used for the generic nutrient profile; off_categories = Open Food Facts category tags used to find matching packaged products (INSTANCE_OF). g_per_ml and unit_g are conversion assumptions, flagged as such in the UI.",
+ "ingredients": [
+  {
+   "id": "ing_flour_wheat",
+   "name": "Wheat flour (T55)",
+   "category": "cereal",
+   "ciqual": "9436",
+   "off_categories": [
+    "en:wheat-flours"
+   ],
+   "aliases": [
+    "flour",
+    "plain flour",
+    "all-purpose flour",
+    "farine",
+    "farine de blé",
+    "harina",
+    "harina de trigo"
+   ],
+   "g_per_ml": 0.53,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "name_regex": "farine.*(bl[ée]|t ?\\d{2,3})|wheat flour"
+  },
+  {
+   "id": "ing_flour_wholemeal",
+   "name": "Wholemeal wheat flour (T150)",
+   "category": "cereal",
+   "ciqual": "9415",
+   "off_categories": [
+    "en:wholemeal-wheat-flours",
+    "en:whole-wheat-flours"
+   ],
+   "aliases": [
+    "whole wheat flour",
+    "farine complète",
+    "farine T150",
+    "harina integral"
+   ],
+   "g_per_ml": 0.55,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "name_regex": "farine.*(complet|t ?(110|150))|whole ?(wheat|meal) flour"
+  },
+  {
+   "id": "ing_milk_semi",
+   "name": "Semi-skimmed milk",
+   "category": "dairy",
+   "ciqual": "19041",
+   "off_categories": [
+    "en:semi-skimmed-milks",
+    "en:semi-skimmed-uht-milks"
+   ],
+   "aliases": [
+    "milk",
+    "cow's milk",
+    "lait",
+    "lait demi-écrémé",
+    "leche"
+   ],
+   "g_per_ml": 1.03,
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "name_regex": "lait.*(demi|1/2)|semi.?skimmed"
+  },
+  {
+   "id": "ing_milk_oat",
+   "name": "Oat drink",
+   "category": "plant drink",
+   "ciqual": "18899",
+   "off_categories": [
+    "en:oat-milks",
+    "en:oat-based-drinks"
+   ],
+   "aliases": [
+    "oat milk",
+    "boisson avoine",
+    "lait d'avoine",
+    "bebida de avena"
+   ],
+   "g_per_ml": 1.03,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "name_regex": "avoine|haver|oat|avena"
+  },
+  {
+   "id": "ing_milk_almond",
+   "name": "Almond drink",
+   "category": "plant drink",
+   "ciqual": "18107",
+   "off_categories": [
+    "en:almond-milks",
+    "en:almond-based-drinks"
+   ],
+   "aliases": [
+    "almond milk",
+    "boisson amande",
+    "lait d'amande",
+    "leche de almendra"
+   ],
+   "g_per_ml": 1.0,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "name_regex": "amande|mandel|almond"
+  },
+  {
+   "id": "ing_egg",
+   "name": "Egg",
+   "category": "egg",
+   "ciqual": "22000",
+   "off_categories": [
+    "en:eggs",
+    "en:chicken-eggs"
+   ],
+   "aliases": [
+    "eggs",
+    "hen egg",
+    "oeuf",
+    "œuf",
+    "oeufs",
+    "huevo"
+   ],
+   "unit": "egg",
+   "unit_g": 58,
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "egg"
+   ],
+   "name_regex": "o?e?ufs? |^\\d+ ?(o|œ|oe)ufs|œufs|oeufs|eggs?",
+   "name_exclude": "pâte|pate|chocolat|poule en|tagliatelle"
+  },
+  {
+   "id": "ing_butter",
+   "name": "Butter (80% fat, unsalted)",
+   "category": "dairy",
+   "ciqual": "16400",
+   "off_categories": [
+    "en:butters",
+    "en:unsalted-butters"
+   ],
+   "aliases": [
+    "unsalted butter",
+    "beurre",
+    "mantequilla"
+   ],
+   "g_per_ml": 0.91,
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "name_regex": "beurre|butter",
+   "name_exclude": "cacahu|cacao|biscuit|brioche|sabl"
+  },
+  {
+   "id": "ing_oil_rapeseed",
+   "name": "Rapeseed oil",
+   "category": "fat",
+   "ciqual": "17130",
+   "off_categories": [
+    "en:rapeseed-oils"
+   ],
+   "aliases": [
+    "canola oil",
+    "huile de colza",
+    "aceite de colza"
+   ],
+   "g_per_ml": 0.92,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "colza|rapeseed|canola"
+  },
+  {
+   "id": "ing_oil_olive",
+   "name": "Extra virgin olive oil",
+   "category": "fat",
+   "ciqual": "17270",
+   "off_categories": [
+    "en:extra-virgin-olive-oils"
+   ],
+   "aliases": [
+    "olive oil",
+    "huile d'olive",
+    "aceite de oliva"
+   ],
+   "g_per_ml": 0.91,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "huile d.?olive|olive oil",
+   "name_exclude": "sardine|thon|thunfisch"
+  },
+  {
+   "id": "ing_sugar",
+   "name": "White sugar",
+   "category": "sweetener",
+   "ciqual": "31016",
+   "off_categories": [
+    "en:white-sugars",
+    "en:sugars"
+   ],
+   "aliases": [
+    "sugar",
+    "sucre",
+    "sucre blanc",
+    "azúcar"
+   ],
+   "g_per_ml": 0.85,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "sucre|sugar",
+   "name_exclude": "vanill|glace|icing"
+  },
+  {
+   "id": "ing_sugar_brown",
+   "name": "Brown sugar",
+   "category": "sweetener",
+   "ciqual": "31017",
+   "off_categories": [
+    "en:brown-sugars"
+   ],
+   "aliases": [
+    "cassonade",
+    "sucre roux",
+    "azúcar moreno"
+   ],
+   "g_per_ml": 0.8,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "cassonade|sucre.*(roux|complet)|brown sugar"
+  },
+  {
+   "id": "ing_honey",
+   "name": "Honey",
+   "category": "sweetener",
+   "ciqual": "31008",
+   "off_categories": [
+    "en:honeys"
+   ],
+   "aliases": [
+    "miel",
+    "miel liquide"
+   ],
+   "g_per_ml": 1.4,
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "miel|honey"
+  },
+  {
+   "id": "ing_salt",
+   "name": "Table salt",
+   "category": "seasoning",
+   "ciqual": "11017",
+   "off_categories": [
+    "en:salts",
+    "en:table-salts"
+   ],
+   "aliases": [
+    "salt",
+    "sel",
+    "sal"
+   ],
+   "g_per_ml": 1.2,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "^sel |sel (fin|de)|salt"
+  },
+  {
+   "id": "ing_baking_powder",
+   "name": "Baking powder",
+   "category": "raising agent",
+   "ciqual": "11046",
+   "off_categories": [
+    "en:baking-powders",
+    "en:raising-agents"
+   ],
+   "aliases": [
+    "levure chimique",
+    "levadura química"
+   ],
+   "g_per_ml": 0.9,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "levure chimique|backpulver|baking powder",
+   "search_query": "levure chimique"
+  },
+  {
+   "id": "ing_banana",
+   "name": "Banana",
+   "category": "fruit",
+   "ciqual": "13005",
+   "off_categories": [
+    "en:bananas"
+   ],
+   "aliases": [
+    "bananas",
+    "banane",
+    "plátano",
+    "banana flesh"
+   ],
+   "unit": "banana (peeled flesh)",
+   "unit_g": 100,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "banane|banana|bananen",
+   "name_exclude": "kiwi|vanille|yaourt|lait|compote|chips|fraise|chocolat|biscuit"
+  },
+  {
+   "id": "ing_apple_sauce",
+   "name": "Apple sauce (unsweetened)",
+   "category": "fruit",
+   "ciqual": "13038",
+   "off_categories": [
+    "en:apple-compotes",
+    "en:apple-purees",
+    "en:compotes"
+   ],
+   "aliases": [
+    "applesauce",
+    "compote de pomme",
+    "compota de manzana"
+   ],
+   "g_per_ml": 1.05,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "compote.*pomme|pomme.*compote|apple ?sauce|pommes?\\b.*sans sucres",
+   "name_exclude": "mangue|fraise|banane|framboise|abricot|poire|pêche|peche"
+  },
+  {
+   "id": "ing_oats",
+   "name": "Rolled oats",
+   "category": "cereal",
+   "ciqual": "32140",
+   "off_categories": [
+    "en:rolled-oats",
+    "en:oat-flakes",
+    "en:oat-flakes-and-rolled-oats",
+    "en:cereal-flakes"
+   ],
+   "aliases": [
+    "oat flakes",
+    "porridge oats",
+    "flocons d'avoine",
+    "copos de avena"
+   ],
+   "g_per_ml": 0.35,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "name_regex": "flocons d.?avoine|rolled oats|haverflocken|havregryn"
+  },
+  {
+   "id": "ing_rice",
+   "name": "White rice (raw)",
+   "category": "cereal",
+   "ciqual": "9100",
+   "off_categories": [
+    "en:white-rices",
+    "en:rices"
+   ],
+   "aliases": [
+    "rice",
+    "riz",
+    "riz blanc",
+    "arroz"
+   ],
+   "g_per_ml": 0.85,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "^riz|riz (long|basmati|rond)|rice",
+   "name_exclude": "champignon|tomate|pilaf|cuisin|poulet|safran|curry|pr[ée]cuit|micro|sachet|cantonais|coco|lait|légumes|legumes"
+  },
+  {
+   "id": "ing_pasta",
+   "name": "Dry pasta",
+   "category": "cereal",
+   "ciqual": "9810",
+   "off_categories": [
+    "en:pastas",
+    "en:dry-pastas"
+   ],
+   "aliases": [
+    "pasta",
+    "spaghetti",
+    "pâtes",
+    "pates",
+    "pasta seca"
+   ],
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "name_regex": "spaghetti|p[âa]tes|penne|fusilli|coquillettes|torsades|linguine",
+   "name_exclude": "gnocchi|sauce|tortellini|farci|jambon|gnocchi|sauce|ravioli|lasagne|cuit"
+  },
+  {
+   "id": "ing_tomato_canned",
+   "name": "Peeled tomatoes (canned)",
+   "category": "vegetable",
+   "ciqual": "20048",
+   "off_categories": [
+    "en:peeled-tomatoes",
+    "en:canned-tomatoes"
+   ],
+   "aliases": [
+    "canned tomatoes",
+    "tomates pelées",
+    "tomate pelada"
+   ],
+   "g_per_ml": 1.0,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "tomates? .*(pel[ée]e?s?|concass)|peeled tomato",
+   "name_exclude": "sauce|pizza"
+  },
+  {
+   "id": "ing_onion",
+   "name": "Onion",
+   "category": "vegetable",
+   "ciqual": "20034",
+   "off_categories": [
+    "en:onions"
+   ],
+   "aliases": [
+    "onions",
+    "oignon",
+    "cebolla"
+   ],
+   "unit": "onion",
+   "unit_g": 110,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "oignon|onion",
+   "name_exclude": "semoule|petits|poudre|d[ée]shydrat|confit|frit"
+  },
+  {
+   "id": "ing_garlic",
+   "name": "Garlic",
+   "category": "vegetable",
+   "ciqual": "11000",
+   "off_categories": [
+    "en:garlic",
+    "en:garlics",
+    "en:fresh-garlic"
+   ],
+   "aliases": [
+    "ail",
+    "ajo",
+    "garlic clove"
+   ],
+   "unit": "clove",
+   "unit_g": 4,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "^ail |^ail$|knoblauch|garlic",
+   "name_exclude": "sauce|curry|semoule|poudre|powder|d[ée]shydrat|moulu|ours|ciboulette|coup[ée]|poudre|semoule|sauce|d[ée]shydrat|persil|[ée]chalote"
+  },
+  {
+   "id": "ing_emmental",
+   "name": "Emmental cheese",
+   "category": "dairy",
+   "ciqual": "12099",
+   "off_categories": [
+    "en:emmental",
+    "en:emmentals",
+    "en:swiss-cheeses"
+   ],
+   "aliases": [
+    "swiss cheese",
+    "emmenthal",
+    "emmental râpé",
+    "queso emmental"
+   ],
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "name_regex": "emmental",
+   "search_query": "emmental râpé"
+  },
+  {
+   "id": "ing_yogurt",
+   "name": "Plain yogurt",
+   "category": "dairy",
+   "ciqual": "19593",
+   "off_categories": [
+    "en:plain-yogurts",
+    "en:natural-yogurts",
+    "en:plain-yoghurts"
+   ],
+   "aliases": [
+    "yoghurt",
+    "natural yogurt",
+    "yaourt nature",
+    "yogur natural"
+   ],
+   "g_per_ml": 1.03,
+   "dietary": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "name_regex": "yaourt|yogurt|yoghurt"
+  },
+  {
+   "id": "ing_flaxseed",
+   "name": "Flaxseed",
+   "category": "seed",
+   "ciqual": "15034",
+   "off_categories": [
+    "en:flax-seeds",
+    "en:flaxseeds",
+    "en:linseeds"
+   ],
+   "aliases": [
+    "linseed",
+    "graines de lin",
+    "lin",
+    "linaza"
+   ],
+   "g_per_ml": 0.7,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "name_regex": "lin\\b|flax|linseed"
+  },
+  {
+   "id": "ing_water",
+   "name": "Water",
+   "category": "water",
+   "ciqual": "18066",
+   "off_categories": [],
+   "aliases": [
+    "tap water",
+    "eau",
+    "agua"
+   ],
+   "g_per_ml": 1.0,
+   "dietary": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "ignore_price": true,
+   "name_regex": "^$"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "generated": "2026-12-01",
+ "sources": [
+  {
+   "id": "ciqual",
+   "title": "Ciqual 2025 food composition table",
+   "url": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/RDMHWY",
+   "version": "2025 (file dated 2025-11-03)",
+   "retrieved": "2026-12-01",
+   "license": "Licence Ouverte / Etalab 2.0",
+   "attribution": "Anses, Table de composition nutritionnelle des aliments Ciqual 2025",
+   "raw_sha256": "5555c572fa3735991298d832d0427788fa69a11b4fd20a5d580d58942369fbb0",
+   "records": {
+    "foods_in_index": 3484,
+    "ingredient_profiles": 26
+   },
+   "transformation": "pipelines/ciqual.py, pipelines/ciqual_index.py",
+   "processed": {
+    "nutrition.csv": "961c70b9878dfc560bb71e0123d61ce6292dd7129efc8f7572af81a16f99a8a9",
+    "ciqual_index.json": "06c830edce9135b8d630ba04b29350720d412abee35b38f624d783561f4ed533"
+   }
+  },
+  {
+   "id": "openfoodfacts",
+   "title": "Open Food Facts products",
+   "url": "https://world.openfoodfacts.org/data",
+   "version": "live API snapshot",
+   "retrieved": "2026-12-01",
+   "license": "ODbL 1.0 (database), DbCL (contents), CC BY-SA (images, not used)",
+   "attribution": "Open Food Facts contributors",
+   "records": {
+    "products": 98
+   },
+   "transformation": "pipelines/fetch_products.py",
+   "processed": {
+    "products.csv": "05e4d9e03f8e4b5dd4581a4d6e873ed5e54bad26d90d5741e3f6518101a01c21"
+   },
+   "note": "Share-alike: the derived products.csv is distributed under ODbL with this attribution."
+  },
+  {
+   "id": "openprices",
+   "title": "Open Prices observations (France, EUR)",
+   "url": "https://prices.openfoodfacts.org/",
+   "version": "live API snapshot",
+   "retrieved": "2026-12-01",
+   "license": "ODbL 1.0",
+   "attribution": "Open Food Facts / Open Prices contributors",
+   "records": {
+    "price_observations": 881
+   },
+   "transformation": "pipelines/fetch_products.py",
+   "processed": {
+    "price_observations.csv": "52ae7ab19e18006f32dc3fad9da9e90c1639e2c979d87f833101891ac3695baf"
+   }
+  },
+  {
+   "id": "curated",
+   "title": "Recipes, ingredient conversions and substitutions",
+   "url": "",
+   "version": "seed 2026-12-01",
+   "retrieved": "2026-12-01",
+   "license": "CC0 (recipes, written for this project); substitution facts cite the extension pages listed in sources.json",
+   "records": {
+    "recipes": 7,
+    "ingredients": 26,
+    "approved_substitutions": 5
+   },
+   "processed": {
+    "ingredients.json": "8b50bdd36a45238703c80aafdc7b9429a0a52233e85569510bf492babcabe27a",
+    "recipes.json": "389c786d0459c6abd4ba1e2cc15f0f8edc95a8607bce48f79cab23417e154e6b",
+    "sources.json": "1208846c4cf854cab4e130373c55ce7ce3ff2c29fcb7cccd36a6a854296b40b6",
+    "substitutions.json": "8c0c33fef385ed87a08c4b0b9f7ddb0387f94060cf7164f9ae973b51dea9d246"
+   }
+  },
+  {
+   "id": "wikidata",
+   "title": "Wikidata (live lookup only, nothing stored)",
+   "url": "https://www.wikidata.org/",
+   "license": "CC0",
+   "records": {}
+  }
+ ]
+}

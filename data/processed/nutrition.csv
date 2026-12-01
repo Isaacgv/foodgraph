@@ -1,0 +1,27 @@
+ingredient_id,ciqual_code,ciqual_name,basis_g,preparation_state,kcal,kcal_text,protein_g,protein_g_text,carbs_g,carbs_g_text,fat_g,fat_g_text,sugars_g,sugars_g_text,fiber_g,fiber_g_text,saturated_fat_g,saturated_fat_g_text,salt_g,salt_g_text
+ing_flour_wheat,9436,Farine de blé tendre ou froment T55 (pour pains),100,as listed in CIQUAL,350.0,,9.9,,73.7,,1.0,,1.5,,3.2,,0.19,,,"< 0,13"
+ing_flour_wholemeal,9415,Farine de blé tendre ou froment T150,100,as listed in CIQUAL,342.0,,12.2,,64.9,,1.52,,1.77,,10.2,,0.22,,0.035,
+ing_milk_semi,19041,"Lait demi-écrémé, UHT",100,as listed in CIQUAL,47.7,,3.41,,5.0,,1.56,,4.96,,0.0,,0.97,,0.088,
+ing_milk_oat,18899,"Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée",100,as listed in CIQUAL,41.0,,0.25,,7.78,,1.1,,5.0,,,"< 0,5",0.2,,0.066,
+ing_milk_almond,18107,"Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée",100,as listed in CIQUAL,35.8,,1.06,,0.68,,3.2,,,traces,,"< 0,5",0.31,,0.051,
+ing_egg,22000,Oeuf cru,100,as listed in CIQUAL,140.0,,12.8,,0.06,,9.83,,0.06,,0.0,,2.64,,0.31,
+ing_butter,16400,"Beurre à 80% MG minimum, doux",100,as listed in CIQUAL,753.0,,0.63,,0.71,,83.0,,0.71,,0.0,,60.0,,0.035,
+ing_oil_rapeseed,17130,Huile de colza,100,as listed in CIQUAL,900.0,,0.0,,0.0,,100.0,,0.0,,0.0,,7.26,,,"< 0,0028"
+ing_oil_olive,17270,Huile d'olive vierge extra,100,as listed in CIQUAL,899.0,,0.25,,,traces,99.9,,0.0,,0.0,,15.2,,,"< 0,013"
+ing_sugar,31016,Sucre blanc,100,as listed in CIQUAL,399.0,,0.0,,99.7,,0.0,,99.7,,0.0,,0.0,,0.0054,
+ing_sugar_brown,31017,Sucre roux,100,as listed in CIQUAL,393.0,,0.12,,98.1,,0.0,,97.0,,0.0,,0.0,,0.07,
+ing_honey,31008,Miel,100,as listed in CIQUAL,331.0,,0.65,,82.1,,0.0,,81.1,,0.0,,0.0,,0.01,
+ing_salt,11017,"Sel blanc alimentaire, non iodé, non fluoré (marin, ignigène ou gemme)",100,as listed in CIQUAL,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,97.8,
+ing_baking_powder,11046,Levure chimique ou poudre à lever,100,as listed in CIQUAL,108.0,,0.1,,26.9,,0.0,,0.0,,0.2,,0.0,,,
+ing_banana,13005,"Banane, chair sans peau, crue",100,as listed in CIQUAL,87.6,,1.06,,19.7,,,"< 0,5",15.6,,2.7,,,"< 0,01",,"< 0,013"
+ing_apple_sauce,13038,"Compote de pomme, préemballée",100,as listed in CIQUAL,107.0,,0.25,,25.8,,0.23,,22.6,,1.54,,2.5e-05,,0.031,
+ing_oats,32140,Flocons d'avoine,100,as listed in CIQUAL,369.0,,11.4,,57.7,,7.82,,1.04,,11.2,,1.37,,0.011,
+ing_rice,9100,"Riz blanc, cru",100,as listed in CIQUAL,350.0,,7.38,,77.5,,0.79,,0.12,,1.53,,0.16,,0.0079,
+ing_pasta,9810,"Pâtes sèches, standard, crues",100,as listed in CIQUAL,364.0,,13.1,,72.7,,1.6,,2.58,,2.91,,0.33,,0.016,
+ing_tomato_canned,20048,"Tomate, pelée, appertisée, égouttée",100,as listed in CIQUAL,16.4,,0.9,,1.61,,0.28,,1.6,,1.27,,0.034,,0.33,
+ing_onion,20034,"Oignon, cru",100,as listed in CIQUAL,39.0,,1.1,,6.25,,0.62,,4.8,,1.7,,0.2,,0.098,
+ing_garlic,11000,"Ail, cru",100,as listed in CIQUAL,109.0,,5.31,,18.6,,,"< 0,5",1.2,,5.8,,,"< 0,01",0.023,
+ing_emmental,12099,Emmental de Savoie ou emmenthal de Savoie,100,as listed in CIQUAL,396.0,,29.1,,,traces,30.8,,,"< 0,1",0.0,,21.4,,0.26,
+ing_yogurt,19593,"Yaourt ou lait fermenté, nature",100,as listed in CIQUAL,50.1,,3.75,,4.26,,1.68,,4.0,,,traces,1.08,,0.1,
+ing_flaxseed,15034,"Lin, graine",100,as listed in CIQUAL,528.0,,22.4,,6.49,,40.3,,1.64,,24.4,,4.26,,0.1,
+ing_water,18066,Eau du robinet,100,as listed in CIQUAL,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0076,

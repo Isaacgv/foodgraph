@@ -1,0 +1,49 @@
+{
+ "contexts": [
+  {"id": "ctx_pancake", "name": "Pancakes", "dish_type": "pancake", "function": "needs leavening and some structure"},
+  {"id": "ctx_crepe", "name": "Crêpes", "dish_type": "crepe", "function": "thin batter"},
+  {"id": "ctx_quick_bread", "name": "Cakes, muffins and quick breads", "dish_type": "quick bread", "function": "moist baked batter"},
+  {"id": "ctx_batter_baking", "name": "Batter baking and griddle cooking", "dish_type": "batter", "function": "general"},
+  {"id": "ctx_melted_butter", "name": "Butter used melted", "dish_type": "ingredient preparation", "function": "melted fat"},
+  {"id": "ctx_porridge", "name": "Porridge", "dish_type": "porridge", "function": "cooked cereal"},
+  {"id": "ctx_pasta", "name": "Pasta with sauce", "dish_type": "pasta", "function": "main dish"},
+  {"id": "ctx_rice_pudding", "name": "Rice pudding", "dish_type": "dessert", "function": "milk-cooked rice"},
+  {"id": "ctx_omelette", "name": "Omelette", "dish_type": "omelette", "function": "egg dish"}
+ ],
+ "recipes": [
+  {"id": "rec_pancakes", "title": "Fluffy pancakes", "servings": 4, "cuisine": "general", "minutes": 25, "contexts": ["ctx_pancake", "ctx_batter_baking"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_flour_wheat", "amount": 200, "unit": "g"}, {"ing": "ing_milk_semi", "amount": 300, "unit": "ml"}, {"ing": "ing_egg", "amount": 2, "unit": "unit"},
+    {"ing": "ing_butter", "amount": 30, "unit": "g", "preparation": "melted", "contexts": ["ctx_melted_butter"]}, {"ing": "ing_sugar", "amount": 20, "unit": "g"},
+    {"ing": "ing_baking_powder", "amount": 8, "unit": "g"}, {"ing": "ing_salt", "amount": 1, "unit": "g"}],
+   "instructions": ["Whisk the flour, baking powder, sugar and salt in a bowl.", "Beat the eggs with the milk and the melted butter.", "Pour the wet mixture into the dry one and stir only until no dry flour is left; a few lumps are fine.", "Rest the batter for 10 minutes.", "Cook ladlefuls in a lightly greased pan over medium heat until bubbles form, flip and cook 1 more minute."]},
+  {"id": "rec_crepes", "title": "Simple crêpes", "servings": 4, "cuisine": "French", "minutes": 30, "contexts": ["ctx_crepe", "ctx_batter_baking"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_flour_wheat", "amount": 250, "unit": "g"}, {"ing": "ing_milk_semi", "amount": 500, "unit": "ml"}, {"ing": "ing_egg", "amount": 3, "unit": "unit"},
+    {"ing": "ing_butter", "amount": 30, "unit": "g", "preparation": "melted", "contexts": ["ctx_melted_butter"]}, {"ing": "ing_sugar", "amount": 15, "unit": "g"}, {"ing": "ing_salt", "amount": 1, "unit": "g"}],
+   "instructions": ["Put the flour, sugar and salt in a bowl and make a well.", "Add the eggs and a little milk, then whisk, adding the rest of the milk slowly to avoid lumps.", "Stir in the melted butter and rest the batter for 30 minutes.", "Cook thin layers in a hot pan, about 1 minute per side."]},
+  {"id": "rec_banana_bread", "title": "Banana bread", "servings": 8, "cuisine": "general", "minutes": 70, "contexts": ["ctx_quick_bread", "ctx_batter_baking"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_flour_wheat", "amount": 250, "unit": "g"}, {"ing": "ing_banana", "amount": 3, "unit": "unit"}, {"ing": "ing_egg", "amount": 2, "unit": "unit"},
+    {"ing": "ing_butter", "amount": 80, "unit": "g", "preparation": "melted", "contexts": ["ctx_melted_butter"]}, {"ing": "ing_sugar_brown", "amount": 100, "unit": "g"},
+    {"ing": "ing_baking_powder", "amount": 8, "unit": "g"}, {"ing": "ing_salt", "amount": 1, "unit": "g"}],
+   "instructions": ["Heat the oven to 180 °C and line a loaf tin.", "Mash the bananas well and mix in the eggs, melted butter and sugar.", "Fold in the flour, baking powder and salt until just combined.", "Bake about 55 minutes, until a skewer comes out clean. Cool before slicing."]},
+  {"id": "rec_banana_porridge", "title": "Banana oat porridge", "servings": 2, "cuisine": "general", "minutes": 10, "contexts": ["ctx_porridge"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_oats", "amount": 80, "unit": "g"}, {"ing": "ing_milk_semi", "amount": 300, "unit": "ml"}, {"ing": "ing_banana", "amount": 1, "unit": "unit"}, {"ing": "ing_honey", "amount": 15, "unit": "g", "optional": true}],
+   "instructions": ["Warm the milk with the oats over low heat, stirring, for about 5 minutes.", "Slice the banana and stir half of it in.", "Serve topped with the rest of the banana and, if you like, honey."]},
+  {"id": "rec_spaghetti_tomato", "title": "Spaghetti with tomato sauce", "servings": 2, "cuisine": "Italian-style", "minutes": 25, "contexts": ["ctx_pasta"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_pasta", "amount": 200, "unit": "g"}, {"ing": "ing_tomato_canned", "amount": 400, "unit": "g"}, {"ing": "ing_oil_olive", "amount": 20, "unit": "ml"},
+    {"ing": "ing_onion", "amount": 1, "unit": "unit"}, {"ing": "ing_garlic", "amount": 2, "unit": "unit"}, {"ing": "ing_salt", "amount": 3, "unit": "g"}],
+   "instructions": ["Soften the chopped onion in the oil, add the crushed garlic for 30 seconds.", "Add the tomatoes, break them up and simmer 15 minutes with a little salt.", "Cook the pasta in salted boiling water until al dente, drain and toss with the sauce."]},
+  {"id": "rec_rice_pudding", "title": "Rice pudding", "servings": 4, "cuisine": "general", "minutes": 45, "contexts": ["ctx_rice_pudding"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_rice", "amount": 120, "unit": "g"}, {"ing": "ing_milk_semi", "amount": 800, "unit": "ml"}, {"ing": "ing_sugar", "amount": 50, "unit": "g"}, {"ing": "ing_salt", "amount": 1, "unit": "g"}, {"ing": "ing_butter", "amount": 10, "unit": "g"}],
+   "instructions": ["Rinse the rice and put it in a pot with the milk, sugar and salt.", "Simmer on low heat for 35 to 40 minutes, stirring often, until creamy.", "Stir in the butter and serve warm or cold."]},
+  {"id": "rec_cheese_omelette", "title": "Cheese omelette", "servings": 2, "cuisine": "French", "minutes": 10, "contexts": ["ctx_omelette"], "license": "CC0",
+   "ingredients": [
+    {"ing": "ing_egg", "amount": 4, "unit": "unit"}, {"ing": "ing_butter", "amount": 10, "unit": "g"}, {"ing": "ing_emmental", "amount": 40, "unit": "g"}, {"ing": "ing_milk_semi", "amount": 30, "unit": "ml"}, {"ing": "ing_salt", "amount": 1, "unit": "g"}],
+   "instructions": ["Beat the eggs with the milk and salt.", "Melt the butter in a pan, pour in the eggs and stir gently until almost set.", "Sprinkle the cheese, fold the omelette and serve at once."]}
+ ]
+}
