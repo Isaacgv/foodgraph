@@ -12,7 +12,7 @@ test("home explains the product and starts from a pantry", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Fluffy pancakes" })).toBeVisible();
 });
 
-test("judge journey: scale, swap an egg, see recalculated nutrition and cost, evidence and graph", async ({ page }) => {
+test("main journey: scale, swap an egg, see recalculated nutrition and cost, evidence and graph", async ({ page }) => {
   await open(page, "#/recipe/rec_pancakes");
   await expect(page.getByRole("heading", { name: "Fluffy pancakes" })).toBeVisible();
   const kcal = page.locator(".metric").first();

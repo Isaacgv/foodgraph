@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
-UA = {"User-Agent": "FoodGraphHackathon/0.1 (research prototype; contact via repository)"}
+UA = {"User-Agent": "FoodGraph/0.1 (research prototype; contact via repository)"}
 PRICES = "https://prices.openfoodfacts.org/api/v1"
 OFF = "https://world.openfoodfacts.org/api/v2/product"
 OFF_FIELDS = "code,product_name,brands,quantity,product_quantity,product_quantity_unit,nutriments,ingredients_text,allergens_tags,traces_tags,additives_tags,origins,origins_tags,manufacturing_places,countries_tags,labels_tags,categories_tags,nova_group,nutriscore_grade,image_front_small_url"

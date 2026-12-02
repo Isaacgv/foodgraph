@@ -14,7 +14,7 @@ from rapidfuzz import fuzz
 
 from backend.graph.adapter import fold
 
-UA = {"User-Agent": "FoodGraphHackathon/0.1 (research prototype)"}
+UA = {"User-Agent": "FoodGraph/0.1 (research prototype)"}
 ROOT = Path(__file__).resolve().parent.parent
 _CIQUAL: list[dict] | None = None
 
