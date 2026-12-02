@@ -2,7 +2,8 @@
 # Clones the working tree into a temp dir, installs, seeds, runs the unit/API tests and (with --e2e) the browser tests.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"; TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-git -C "$SRC" ls-files -z --cached --others --exclude-standard | (cd "$SRC" && xargs -0 -I{} cp --parents {} "$TMP")
+# the working tree as it is now: tracked and new files, skipping tracked files deleted locally (for example an old build in backend/web)
+git -C "$SRC" ls-files -z --cached --others --exclude-standard | (cd "$SRC" && while IFS= read -r -d '' f; do [ -e "$f" ] && cp --parents "$f" "$TMP"; done; true)
 cd "$TMP"
 ${PYTHON:-python3} -m venv .venv && . .venv/bin/activate
 pip install -q -e '.[dev,mcp,viz]'

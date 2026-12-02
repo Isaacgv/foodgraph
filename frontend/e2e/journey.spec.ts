@@ -125,3 +125,22 @@ test("how it works: interactive block diagram highlights what a block feeds", as
   await page.getByRole("button", { name: "Open the review queue" }).click();
   await expect(page.getByRole("heading", { name: "Suggest a swap" })).toBeVisible();
 });
+
+test("cypher console: your own read-only queries, as a table and as a graph", async ({ page }) => {
+  await open(page, "#/graph");
+  await expect(page.getByRole("heading", { name: "Ask the graph in Cypher" })).toBeVisible();
+  await page.getByLabel("Start from an example").selectOption({ label: "Which approved swaps for an egg are valid for pancakes? (context decides)" });
+  await expect(page.getByRole("cell", { name: "sub_egg_flax" }).first()).toBeVisible();
+  await expect(page.getByRole("cell", { name: "sub_egg_banana" })).toHaveCount(0);                     // the context rule, straight from the graph
+  await page.getByLabel(/^Cypher/).fill("MATCH (r:Recipe {id: 'rec_pancakes'})-[x:IN_CONTEXT]->(c) RETURN r, x, c");
+  await page.getByRole("button", { name: "Run query" }).click();
+  await expect(page.getByRole("img", { name: /Graph of the result: 3 nodes and 2 relationships/ })).toBeVisible();
+  await page.getByLabel(/^Cypher/).fill("MATCH (r:Recipe) DETACH DELETE r");
+  await page.getByRole("button", { name: "Run query" }).click();
+  await expect(page.getByRole("alert")).toContainText("read-only");
+  await page.getByLabel(/^Cypher/).fill("MATCH (r:Recipe) RETURN count(r) AS recipes");
+  await page.getByLabel(/^Cypher/).press("Control+Enter");
+  await expect(page.getByRole("cell", { name: "7", exact: true })).toBeVisible();                       // nothing was deleted
+  const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+});

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { GEdge, GNode } from "../api";
 import type { Nav } from "../App";
+import CypherConsole from "../components/CypherConsole";
 import GraphCanvas, { Legend } from "../components/GraphCanvas";
 
 const STARTS = [
@@ -21,6 +22,7 @@ export default function GraphExplorer({ nav, initial }: { nav: Nav; initial?: st
         <GraphCanvas focus={[focus]} highlight={[focus]} height={460} onSelect={(n, e) => setSel({ n, e })} />
       </section>
       {sel && <NodeDrawer sel={sel} close={() => setSel(null)} nav={nav} />}
+      <CypherConsole />
     </div>
   );
 }

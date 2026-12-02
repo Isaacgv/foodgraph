@@ -98,3 +98,11 @@ td select { font-size: .85rem; padding: 6px 8px; min-width: 150px; max-width: 10
 .dnode.c0 { background: #34546F; } .dnode.c1 { background: #1f5c3f; } .dnode.c2 { background: #8a5410; }
 .dnode.linked { border-color: var(--butter); box-shadow: 0 0 0 2px rgba(243,195,79,.5); } .dnode.on { border-color: #ff8a1f; box-shadow: 0 0 0 4px rgba(255,138,31,.6); }
 @media (min-width: 700px) { .dcol + .dcol::before { content: "→"; position: absolute; left: -16px; top: 46%; font-size: 1.3rem; color: var(--muted); } .dnode { font-size: 1rem; } }
+/* Cypher console */
+.cypher-input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; background: #1c2a24 !important; color: #e9f5ee; border-color: #1c2a24 !important; }
+.cy-table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+.cy-table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.cy-table th, .cy-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cy-table th { position: sticky; top: 0; background: var(--soft); }
+.cy-node { display: inline-block; border: 2px solid; border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+.cy-rel { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }

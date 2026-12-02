@@ -24,11 +24,13 @@ from fastapi import FastAPI, Header, HTTPException, Request
 
 from backend import providers, schemas
 from backend.calculations import engine as calc
-from backend.graph.adapter import GraphAdapter, NotFound, fold
+from backend.graph.adapter import GraphAdapter, NotFound, fold, run_console
+from backend.graph.examples import EXAMPLES as CYPHER_EXAMPLES
 from backend.sessions import AuthError, Workspaces
 
 ROOT = Path(__file__).resolve().parent.parent
 CALC_VERSION = "foodgraph-calc/0.1"
+CONSOLE_MAX_ROWS, CONSOLE_TIMEOUT_S = 200, 2.0                  # the in-app Cypher console: bounded rows and time
 WEB_DIR = Path(__file__).resolve().parent / "web"           # the built frontend (npm run build:web), committed so users need no Node
 STAPLES = ["ing_salt", "ing_water"]
 DIET_ORDER = ["vegan", "vegetarian"]
@@ -414,6 +416,22 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
     @app.get("/v1/graph/{node_id}")
     async def graph_node(node_id: str, limit: int = 40, x_workspace: str | None = Header(None)):
         return await on_graph(lambda c: c.adapter.neighborhood(node_id, max(5, min(limit, 80))), x_workspace, log=True)
+
+    # ---- read-only Cypher console ------------------------------------------------------------------
+    @app.get("/v1/cypher/examples")
+    async def cypher_examples():
+        return {"examples": [{"title": t, "params": p, "query": q} for t, p, q in CYPHER_EXAMPLES],
+                "limits": {"max_rows": CONSOLE_MAX_ROWS, "timeout_s": CONSOLE_TIMEOUT_S}}
+
+    @app.post("/v1/cypher")
+    async def cypher(req: schemas.CypherRequest, x_workspace: str | None = Header(None)):
+        """Your own Cypher, read-only, on your sandbox (so it sees the swaps you approved) or on the shared seed without a session."""
+        rate("cypher:" + (x_workspace or "anon")[:80], 30)
+        def run(c: Ctx):
+            out = run_console(c.adapter, req.query, req.params, CONSOLE_MAX_ROWS, CONSOLE_TIMEOUT_S, rollback=c.writable)
+            return {**out, "graph_of": "your sandbox" if c.workspace else "the shared reference graph",
+                    "limits": {"max_rows": CONSOLE_MAX_ROWS, "timeout_s": CONSOLE_TIMEOUT_S}}
+        return await on_graph(run, x_workspace)
 
     # ---- discovery (on-demand enrichment) -------------------------------------------------------
     @app.post("/v1/discoveries")

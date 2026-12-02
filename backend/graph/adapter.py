@@ -270,3 +270,77 @@ class GraphAdapter:
 
     def reset_check(self) -> int:
         return self._rows("MATCH (n) RETURN count(n) AS n")[0]["n"]
+
+
+# ---- the read-only Cypher console ------------------------------------------------------------
+WRITE_WORDS = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|FOREACH|ALTER|GRANT|DENY|REVOKE)\b", re.IGNORECASE)
+
+
+def strip_literals(query: str) -> str:
+    """The query without string literals, backtick names and comments, so a word inside 'a text' is not mistaken for a clause."""
+    return re.sub(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`[^`]*`|//[^\n]*|/\*.*?\*/", " ", query, flags=re.S)
+
+
+def console_value(v, graph: dict):
+    """JSON-safe value for the console table; nodes and relationships are also collected for the result graph."""
+    if isinstance(v, relate.Node):
+        props = dict(v.items())
+        graph["nodes"].setdefault(str(v.id), {"key": str(v.id), "labels": list(v.labels), "props": props})
+        return {"_node": str(v.id), "labels": list(v.labels), "props": props}
+    if isinstance(v, relate.Relationship):
+        graph["edges"].setdefault(str(v.id), {"key": str(v.id), "type": v.type, "source": str(v.start_node), "target": str(v.end_node), "props": dict(v.items())})
+        return {"_rel": str(v.id), "type": v.type, "props": dict(v.items())}
+    if isinstance(v, relate.Path):
+        return {"_path": [console_value(n, graph) for n in v.nodes], "rels": [console_value(r, graph) for r in v.relationships]}
+    if isinstance(v, dict):
+        return {k: console_value(x, graph) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [console_value(x, graph) for x in v]
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    return v.isoformat() if hasattr(v, "isoformat") else str(v)
+
+
+def run_console(adapter: "GraphAdapter", query: str, params: dict, max_rows: int, timeout_s: float, rollback: bool) -> dict:
+    """Run one user-written Cypher statement without any chance of changing the graph.
+
+    Three layers: write clauses are refused before running; on a writable sandbox the statement runs inside a transaction that is
+    always rolled back; on the shared seed the connection itself is read-only. Relate's statement_timeout cancels slow queries."""
+    q = query.strip().rstrip(";").strip()
+    if not q:
+        raise ValueError("write a Cypher query")
+    bare = strip_literals(q)
+    if ";" in bare:
+        raise ValueError("one statement at a time")
+    hit = WRITE_WORDS.search(bare)
+    if hit:
+        raise ValueError(f"the console is read-only: {hit.group(1).upper()} is not allowed here (suggestions go through the review flow)")
+    conn = adapter._conn
+    prev = conn.statement_timeout
+    conn.statement_timeout = timeout_s
+    if rollback:
+        conn.autocommit = False
+    t = time.perf_counter()
+    try:
+        cur = conn.execute(q, params)
+        columns = list(cur.columns or [])
+        raw = cur.fetchmany(max_rows + 1)
+        stats = cur.stats or {}
+    except relate.Error as exc:
+        msg = str(exc).strip()
+        if "timed out" in msg:
+            raise ValueError(f"stopped after {timeout_s:g} s: add a LIMIT or a more selective MATCH") from None
+        raise ValueError(msg.splitlines()[0][:300] if msg else type(exc).__name__) from None
+    finally:
+        if rollback:
+            conn.rollback()
+            conn.autocommit = True
+        conn.statement_timeout = prev
+    ms = (time.perf_counter() - t) * 1000
+    if any(v for v in stats.values() if isinstance(v, (int, float))):
+        raise ValueError("the console is read-only: that statement tried to change the graph and was rolled back")
+    graph: dict = {"nodes": {}, "edges": {}}
+    rows = [{c: console_value(r[c], graph) for c in columns} for r in raw[:max_rows]]
+    edges = [e for e in graph["edges"].values() if e["source"] in graph["nodes"] and e["target"] in graph["nodes"]]
+    return {"columns": columns, "rows": rows, "truncated": len(raw) > max_rows, "ms": round(ms, 2),
+            "graph": {"nodes": list(graph["nodes"].values()), "edges": edges}}

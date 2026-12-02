@@ -30,6 +30,10 @@ export interface Calc {
   baseline: { nutrition: Record<string, number>; consumed_eur: number; checkout_eur: number; cost_complete: boolean; nutrition_complete: boolean } | null;
   warnings: string[]; calculation_version: string; dataset: string; source_ids: string[]; highlight: { nodes: string[] }; queries?: QueryInfo[];
 }
+export interface CyNode { key: string; labels: string[]; props: Record<string, unknown> }
+export interface CyEdge { key: string; type: string; source: string; target: string; props: Record<string, unknown> }
+export interface CypherExample { title: string; params: Record<string, unknown>; query: string }
+export interface CypherResult { columns: string[]; rows: Record<string, unknown>[]; truncated: boolean; ms: number; graph: { nodes: CyNode[]; edges: CyEdge[] }; graph_of: string; limits: { max_rows: number; timeout_s: number } }
 export interface GNode { id?: string; barcode?: string; name?: string; _labels: string[]; [k: string]: unknown }
 export interface GEdge { type: string; source: string; target: string; props: Record<string, unknown> }
 export interface Candidate { candidate_id: string; provider: string; external_id: string; name: string; scientific_name?: string; group?: string; values?: Record<string, number>; texts?: Record<string, string>; barcode?: string; brand?: string; quantity_text?: string; preparation_note?: string; match_score?: number; kcal_100?: number }
@@ -84,5 +88,7 @@ export const api = {
   draftRecipe: (b: object) => post<{ id: string; status: string; note: string }>("/v1/recipes/drafts", b),
   contributions: () => call<{ contributions: Contribution[]; viewer: { role: string | null; user: string | null } }>("/v1/contributions"),
   contribute: (b: object) => post<{ contribution_id: string; substitution_id: string; status: string; note: string }>("/v1/contributions", b),
+  cypherExamples: () => call<{ examples: CypherExample[]; limits: { max_rows: number; timeout_s: number } }>("/v1/cypher/examples"),
+  cypher: (query: string, params: Record<string, unknown>) => post<CypherResult>("/v1/cypher", { query, params }),
   review: (id: string, decision: string, rationale: string) => post<{ status: string }>(`/v1/contributions/${id}/reviews`, { decision, rationale }),
 };

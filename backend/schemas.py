@@ -80,3 +80,8 @@ class ContributionRequest(BaseModel):
 class ReviewRequest(BaseModel):
     decision: str = Field(pattern="^(approve|reject|changes)$")
     rationale: str = Field(min_length=5, max_length=500)
+
+
+class CypherRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=4000, description="one read-only Cypher statement")
+    params: dict = Field(default_factory=dict, description="values for $parameters")
