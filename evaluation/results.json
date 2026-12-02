@@ -1,0 +1,478 @@
+{
+ "queries": {
+  "n": 25,
+  "top1_correct": 25,
+  "result_set_exact": 25,
+  "order_exact": 25,
+  "constraint_violations": 0,
+  "explanations_correct": 25,
+  "swap_hints_expected": 7,
+  "swap_hints_found": 7,
+  "unknown_food_listed_as_unresolved": 1,
+  "latency_ms_p50": 61.4,
+  "latency_ms_p95": 96.0
+ },
+ "swap_context_rules": {
+  "recipe_line_x_swap_pairs": 20,
+  "pairs_handled_correctly": 20,
+  "invalid_swaps_wrongly_accepted": 0,
+  "valid_swaps_wrongly_rejected": 0
+ },
+ "scaling": {
+  "checks": 28,
+  "passed": 28,
+  "what": "per-serving energy unchanged, totals and used-cost scale linearly, for 7 recipes x 4 serving counts"
+ },
+ "food_rules": {
+  "cost_lines_checked": 390,
+  "offered_products_that_break_the_rule": 0,
+  "lines_left_unknown_because_nothing_fits": 32,
+  "rules": 10
+ },
+ "cases": [
+  {
+   "query": "flour, milk, banana",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "pasta and tomatoes",
+   "returned": [
+    "rec_spaghetti_tomato"
+   ],
+   "expected": [
+    "rec_spaghetti_tomato"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "eggs, milk, cheese",
+   "returned": [
+    "rec_cheese_omelette",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_rice_pudding",
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "expected": [
+    "rec_cheese_omelette",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_rice_pudding",
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "rice, milk, sugar",
+   "returned": [
+    "rec_rice_pudding",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_rice_pudding",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "oats, milk, banana, honey",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "everything for pancakes",
+   "returned": [
+    "rec_pancakes",
+    "rec_crepes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_bread",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_pancakes",
+    "rec_crepes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_bread",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "everything for banana bread",
+   "returned": [
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_crepes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_crepes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only an egg",
+   "returned": [
+    "rec_cheese_omelette",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes"
+   ],
+   "expected": [
+    "rec_cheese_omelette",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only a banana",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only an onion",
+   "returned": [
+    "rec_spaghetti_tomato"
+   ],
+   "expected": [
+    "rec_spaghetti_tomato"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only oats",
+   "returned": [
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour and milk, no staples assumed",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_bread"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding",
+    "rec_banana_bread"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, banana, vegan",
+   "returned": [],
+   "expected": [],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "pasta, tomatoes, vegan",
+   "returned": [
+    "rec_spaghetti_tomato"
+   ],
+   "expected": [
+    "rec_spaghetti_tomato"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, egg, no gluten",
+   "returned": [
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "expected": [
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "egg, milk, cheese, no egg",
+   "returned": [
+    "rec_rice_pudding",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_rice_pudding",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "rice, milk, sugar, under 30 min",
+   "returned": [
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_crepes",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, egg, under 20 min",
+   "returned": [
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_cheese_omelette",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, banana, no lactose",
+   "returned": [],
+   "expected": [],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "pasta night",
+   "returned": [
+    "rec_spaghetti_tomato"
+   ],
+   "expected": [
+    "rec_spaghetti_tomato"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, egg, sugar, under 0.30 EUR",
+   "returned": [
+    "rec_pancakes",
+    "rec_rice_pudding",
+    "rec_banana_bread",
+    "rec_banana_porridge"
+   ],
+   "expected": [
+    "rec_pancakes",
+    "rec_rice_pudding",
+    "rec_banana_bread",
+    "rec_banana_porridge"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "banana, oats, honey, vegetarian",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_banana_bread"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only rice",
+   "returned": [
+    "rec_rice_pudding"
+   ],
+   "expected": [
+    "rec_rice_pudding"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "only salt (a staple)",
+   "returned": [],
+   "expected": [],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  },
+  {
+   "query": "flour, milk, banana + a food the graph does not know",
+   "returned": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "expected": [
+    "rec_banana_porridge",
+    "rec_crepes",
+    "rec_banana_bread",
+    "rec_pancakes",
+    "rec_cheese_omelette",
+    "rec_rice_pudding"
+   ],
+   "set_exact": true,
+   "order_exact": true,
+   "top1": true,
+   "violations": [],
+   "explanation_correct": true
+  }
+ ]
+}

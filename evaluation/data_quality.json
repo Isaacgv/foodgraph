@@ -1,0 +1,81 @@
+{
+ "snapshot_date": "2026-12-01",
+ "ingredients": {
+  "total": 26,
+  "with_ciqual_profile": 26,
+  "used_in_recipes": 18
+ },
+ "nutrient_coverage_pct": {
+  "kcal": 100.0,
+  "protein_g": 100.0,
+  "carbs_g": 92.3,
+  "fat_g": 92.3,
+  "sugars_g": 92.3,
+  "fiber_g": 88.5,
+  "saturated_fat_g": 92.3,
+  "salt_g": 80.8
+ },
+ "nutrient_missing_examples": [
+  "ing_flour_wheat:salt_g (< 0,13)",
+  "ing_milk_oat:fiber_g (< 0,5)",
+  "ing_milk_almond:sugars_g (traces)",
+  "ing_milk_almond:fiber_g (< 0,5)",
+  "ing_oil_rapeseed:salt_g (< 0,0028)",
+  "ing_oil_olive:carbs_g (traces)",
+  "ing_oil_olive:salt_g (< 0,013)",
+  "ing_baking_powder:salt_g (not available)"
+ ],
+ "products": {
+  "total": 98,
+  "with_french_price": 94,
+  "with_3plus_prices": 83,
+  "unpriced": [
+   "Levure chimique (ing_baking_powder)",
+   "Levure Chimique en Poudre &quo (ing_baking_powder)",
+   "Levure Chimique Nouara (ing_baking_powder)",
+   "Emmental râpé (ing_emmental)"
+  ],
+  "ingredients_with_no_priced_product": [],
+  "products_per_ingredient_min_max": [
+   3,
+   4
+  ]
+ },
+ "price_observations": {
+  "total": 881,
+  "newest_age_days_median": 51,
+  "newest_age_days_p90": 297,
+  "products_with_newest_price_within_180_days_pct": 76.6,
+  "stores": 173,
+  "discounted_pct": 1.9
+ },
+ "label_data": {
+  "allergen_or_ingredient_data_pct": 95.9,
+  "declared_origin_pct": 59.2,
+  "with_additives_listed_pct": 19.4,
+  "with_colourant_pct": 1.0,
+  "lactose_free_label_pct": 2.0
+ },
+ "label_vs_ciqual_energy": {
+  "products_compared": 82,
+  "differ_more_than_25pct": 22,
+  "pct": 26.8,
+  "note": "label energy (Open Food Facts) vs the generic CIQUAL profile of the same ingredient; both are shown to the user when they disagree"
+ },
+ "swaps": {
+  "approved": 5,
+  "each_with_at_least_one_source": true,
+  "sources_per_swap": [
+   3,
+   3,
+   3,
+   2,
+   1
+  ],
+  "pending_fixtures": 2
+ },
+ "recipes": {
+  "total": 7,
+  "ingredient_lines": 40
+ }
+}
