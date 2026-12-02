@@ -26,6 +26,7 @@ from backend import providers, schemas
 from backend.calculations import engine as calc
 from backend.graph.adapter import GraphAdapter, NotFound, fold, run_console
 from backend.graph.examples import EXAMPLES as CYPHER_EXAMPLES
+from backend.graph.seed import ALLERGEN_ALIAS, ALLERGENS
 from backend.sessions import AuthError, Workspaces
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -326,6 +327,8 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
             rows = [r for r in a.search_recipes(pantry, 40) if set(r["matched"]) - set(STAPLES)]      # staples alone never make a match
             today, out = date.today(), []
             subs_all = a.substitutions_for(sorted({m for r in rows for m in r["missing"]}), ("approved",))
+            avoid_codes = sorted({"milk" if x == "lactose" else x for x in req.exclude_allergens})   # lactose comes from milk
+            blocked = a.recipes_with_allergens([r["id"] for r in rows], avoid_codes) if avoid_codes else set()
             for r in rows:
                 rec = a.recipe(r["id"])
                 facts = recipe_facts(a, rec)
@@ -335,7 +338,7 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
                     continue
                 if req.dietary and not all(d in dl["dietary_labels"] or (d == "vegetarian" and "vegan" in dl["dietary_labels"]) for d in req.dietary):
                     continue
-                if any((al in dl["contains_allergens"]) or (al == "lactose" and "milk" in dl["contains_allergens"]) for al in req.exclude_allergens):
+                if r["id"] in blocked:                         # decided in the graph: a required ingredient -CONTAINS_ALLERGEN-> an allergen you avoid
                     continue
                 cst = calc.cost(lines, facts, {}, today)
                 per_serv = round(cst["consumed_eur"] / rec["servings"], 2)
@@ -538,6 +541,8 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
                    ("MATCH (p:Product {barcode:$b}), (s:Source {id:'src_off'}) MERGE (p)-[:SUPPORTED_BY]->(s)", {"b": code})]
             if ingredient_id:
                 stm.append(("MATCH (p:Product {barcode:$b}), (i:Ingredient {id:$i}) MERGE (p)-[:INSTANCE_OF]->(i)", {"b": code, "i": ingredient_id}))
+            for al in sorted({ALLERGEN_ALIAS.get(x, x) for x in cand.get("allergens", [])} & set(ALLERGENS)):    # the label's allergens, as relationships too
+                stm.append(("MATCH (p:Product {barcode:$b}), (a:Allergen {id:$a}) MERGE (p)-[:DECLARES_ALLERGEN]->(a)", {"b": code, "a": "allergen_" + al}))
             a._write(stm)
             try:
                 prices = providers.open_prices(code, fetch)[:12]

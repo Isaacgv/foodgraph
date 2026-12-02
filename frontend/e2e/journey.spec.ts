@@ -8,7 +8,7 @@ test("home explains the product and starts from a pantry", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /What can you cook/ })).toBeVisible();
   await page.getByRole("button", { name: "Try: flour, milk and bananas" }).click();
   await expect(page.getByRole("heading", { name: "Banana bread" })).toBeVisible();
-  await expect(page.getByText("You can replace Egg with Banana")).toBeVisible();       // documented swap offered only where it is documented
+  await expect(page.getByText("You can replace Egg with Banana").first()).toBeVisible();   // documented swap offered only where it is documented (cakes, muffins, quick breads)
   await expect(page.getByRole("heading", { name: "Fluffy pancakes" })).toBeVisible();
 });
 
@@ -140,7 +140,7 @@ test("cypher console: your own read-only queries, as a table and as a graph", as
   await expect(page.getByRole("alert")).toContainText("read-only");
   await page.getByLabel(/^Cypher/).fill("MATCH (r:Recipe) RETURN count(r) AS recipes");
   await page.getByLabel(/^Cypher/).press("Control+Enter");
-  await expect(page.getByRole("cell", { name: "7", exact: true })).toBeVisible();                       // nothing was deleted
+  await expect(page.getByRole("cell", { name: "20", exact: true })).toBeVisible();                       // nothing was deleted
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(a11y.violations.map((v) => v.id)).toEqual([]);
 });

@@ -23,7 +23,7 @@ def test_examples_are_served_and_run(client):
 def test_parameters_columns_and_the_context_rule(client):
     r = ask(client, "MATCH (r:Recipe {id: $recipe})-[:IN_CONTEXT]->(c:CulinaryContext)<-[:VALID_FOR]-(s:Substitution {status: 'approved'})"
                     "<-[:HAS_SUBSTITUTION]-(:Ingredient {id: $ing}) RETURN DISTINCT s.id AS swap", recipe="rec_pancakes", ing="ing_egg").json()
-    assert r["columns"] == ["swap"] and {x["swap"] for x in r["rows"]} == {"sub_egg_flax"} and r["graph_of"] == "the shared reference graph"
+    assert r["columns"] == ["swap"] and {x["swap"] for x in r["rows"]} == {"sub_egg_flax", "sub_egg_oil_bakingpowder"} and r["graph_of"] == "the shared reference graph"
 
 
 def test_nodes_and_relationships_come_back_as_a_graph(client):
@@ -47,7 +47,7 @@ def test_writes_are_refused_on_the_seed_and_on_a_sandbox(client, q):
         before = recipes(client, t)
         r = ask(client, q, t)
         assert r.status_code == 422 and ("read-only" in r.json()["detail"] or "one statement" in r.json()["detail"])
-        assert recipes(client, t) == before == 7
+        assert recipes(client, t) == before == 20
 
 
 def test_words_inside_strings_are_not_clauses(client):

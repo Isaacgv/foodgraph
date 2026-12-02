@@ -48,4 +48,10 @@ EXAMPLES: list[tuple[str, dict, str]] = [
      "MATCH (pr:Product {barcode: $barcode})-[:INSTANCE_OF]->(i:Ingredient)<-[:REFERS_TO]-(:RecipeIngredient)<-[:REQUIRES]-(r:Recipe)-[:IN_CONTEXT]->(c:CulinaryContext)"
      "<-[:VALID_FOR]-(s:Substitution {status: 'approved'})<-[:HAS_SUBSTITUTION]-(i) MATCH (s)-[:SUPPORTED_BY]->(src:Source) "
      "RETURN DISTINCT pr.name AS product, r.title AS recipe, c.name AS dish_kind, s.id AS swap, src.publisher AS publisher ORDER BY recipe, swap, publisher"),
+    ("Which recipes are safe for a milk allergy? (a traversal through Allergen nodes; optional lines do not count)", {"allergen": "milk"},
+     "MATCH (r:Recipe) WHERE NOT EXISTS { MATCH (r)-[:REQUIRES]->(ri:RecipeIngredient)-[:REFERS_TO]->(:Ingredient)-[:CONTAINS_ALLERGEN]->(:Allergen {code: $allergen}) "
+     "WHERE coalesce(ri.optional, false) = false } RETURN r.title AS recipe ORDER BY recipe"),
+    ("Which products declare the same allergen as an ingredient contains, and which only 'may contain' it?", {"ing": "ing_flour_wheat"},
+     "MATCH (:Ingredient {id: $ing})-[:CONTAINS_ALLERGEN]->(a:Allergen)<-[rel:DECLARES_ALLERGEN|MAY_CONTAIN]-(p:Product) "
+     "RETURN a.name AS allergen, type(rel) AS how, count(p) AS products, collect(p.name)[..4] AS examples ORDER BY allergen, how"),
 ]

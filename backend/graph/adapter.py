@@ -68,6 +68,15 @@ class GraphAdapter:
         finally:
             self._conn.autocommit = True
 
+    def recipes_with_allergens(self, recipe_ids: list[str], codes: list[str]) -> set[str]:
+        """Recipes where a required (not optional) ingredient contains one of these allergens: a traversal, not a list lookup."""
+        rows = self._rows("""
+            MATCH (r:Recipe) WHERE r.id IN $ids AND EXISTS {
+              MATCH (r)-[:REQUIRES]->(ri:RecipeIngredient)-[:REFERS_TO]->(:Ingredient)-[:CONTAINS_ALLERGEN]->(a:Allergen)
+              WHERE a.code IN $codes AND coalesce(ri.optional, false) = false }
+            RETURN r.id AS id""", {"ids": recipe_ids, "codes": codes}, purpose="Recipes that contain an allergen you avoid (Ingredient -CONTAINS_ALLERGEN-> Allergen)")
+        return {r["id"] for r in rows}
+
     def ping(self) -> bool:
         return bool(self._rows("RETURN 1 AS ok"))
 
