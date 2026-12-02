@@ -1,0 +1,12 @@
+{
+ "filter_always_fits": {
+  "offered_products_that_break_the_rule": 102,
+  "normally": 0,
+  "caught": true
+ },
+ "expectations_forget_milk": {
+  "result_sets_exact": 24,
+  "of": 25,
+  "caught": true
+ }
+}

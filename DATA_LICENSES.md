@@ -6,8 +6,8 @@
 | 98 packaged products (name, brand, pack size, declared nutrition, allergens, origins) | [Open Food Facts](https://world.openfoodfacts.org/data) | ODbL 1.0 database, DbCL contents | `data/processed/products.csv` is a derived database and stays under **ODbL** (share-alike); © Open Food Facts contributors. Product images are not used (CC BY-SA) |
 | 881 price observations, France, EUR | [Open Prices](https://prices.openfoodfacts.org/) | ODbL 1.0 | `data/processed/price_observations.csv`, same share-alike and attribution |
 | Identity lookups | [Wikidata](https://www.wikidata.org/) | CC0 | Live lookup only; nothing stored |
-| Substitution facts | NC State Extension, University of Arkansas Extension, University of Illinois Extension, Purdue Extension, UC ANR | Facts cited; pages not copied or redistributed | Each approved substitution lists the pages the authors opened and read; quantities are converted with flagged assumptions |
-| 7 recipes | Written for this project | CC0 | Original wording; quantities are typical home quantities, not copied from a book or site |
+| Substitution facts | NC State Extension, University of Arkansas Extension, University of Illinois Extension, NDSU Extension (FN198, hosted by Purdue Extension), UC Cooperative Extension | Facts cited; pages not copied or redistributed | Each approved substitution lists the pages the authors opened and read; quantities are converted with flagged assumptions |
+| 20 recipes | Written for this project | CC0 | Original wording; quantities are typical home quantities, not copied from a book or site |
 | Emoji | Your system's emoji font | n/a | No photographs are used, so no image licences apply |
 
 Checksums, versions and record counts: [data/manifest.json](data/manifest.json). Large raw downloads are not committed; `pipelines/` rebuilds everything.

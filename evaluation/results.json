@@ -6,27 +6,27 @@
   "order_exact": 25,
   "constraint_violations": 0,
   "explanations_correct": 25,
-  "swap_hints_expected": 7,
-  "swap_hints_found": 7,
+  "swap_hints_expected": 23,
+  "swap_hints_found": 23,
   "unknown_food_listed_as_unresolved": 1,
-  "latency_ms_p50": 61.4,
-  "latency_ms_p95": 96.0
+  "latency_ms_p50": 36.5,
+  "latency_ms_p95": 45.0
  },
  "swap_context_rules": {
-  "recipe_line_x_swap_pairs": 20,
-  "pairs_handled_correctly": 20,
+  "recipe_line_x_swap_pairs": 85,
+  "pairs_handled_correctly": 85,
   "invalid_swaps_wrongly_accepted": 0,
   "valid_swaps_wrongly_rejected": 0
  },
  "scaling": {
-  "checks": 28,
-  "passed": 28,
-  "what": "per-serving energy unchanged, totals and used-cost scale linearly, for 7 recipes x 4 serving counts"
+  "checks": 80,
+  "passed": 80,
+  "what": "per-serving energy unchanged, totals and used-cost scale linearly, for 20 recipes x 4 serving counts"
  },
  "food_rules": {
-  "cost_lines_checked": 390,
+  "cost_lines_checked": 1180,
   "offered_products_that_break_the_rule": 0,
-  "lines_left_unknown_because_nothing_fits": 32,
+  "lines_left_unknown_because_nothing_fits": 82,
   "rules": 10
  },
  "cases": [
@@ -34,19 +34,37 @@
    "query": "flour, milk, banana",
    "returned": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_banana_bread",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_rice_pudding"
+    "rec_rice_pudding",
+    "rec_yogurt_flatbreads",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_banana_bread",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_rice_pudding"
+    "rec_rice_pudding",
+    "rec_yogurt_flatbreads",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -57,10 +75,18 @@
   {
    "query": "pasta and tomatoes",
    "returned": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
+    "rec_cheese_pasta_bake"
    ],
    "expected": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
+    "rec_cheese_pasta_bake"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -72,19 +98,37 @@
    "query": "eggs, milk, cheese",
    "returned": [
     "rec_cheese_omelette",
+    "rec_onion_omelette",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_pancakes",
+    "rec_wholemeal_pancakes",
     "rec_rice_pudding",
+    "rec_banana_muffins",
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_yogurt_cake",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_cheese_omelette",
+    "rec_onion_omelette",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_pancakes",
+    "rec_wholemeal_pancakes",
     "rec_rice_pudding",
+    "rec_banana_muffins",
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_yogurt_cake",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -98,15 +142,31 @@
     "rec_rice_pudding",
     "rec_crepes",
     "rec_pancakes",
+    "rec_tomato_rice",
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_banana_muffins",
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_rice_pudding",
     "rec_crepes",
     "rec_pancakes",
+    "rec_tomato_rice",
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_banana_muffins",
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -118,19 +178,33 @@
    "query": "oats, milk, banana, honey",
    "returned": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_wholemeal_pancakes",
     "rec_cheese_omelette",
     "rec_rice_pudding",
+    "rec_banana_muffins",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_banana_bread",
-    "rec_pancakes"
+    "rec_pancakes",
+    "rec_oat_cookies",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_wholemeal_pancakes",
     "rec_cheese_omelette",
     "rec_rice_pudding",
+    "rec_banana_muffins",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_banana_bread",
-    "rec_pancakes"
+    "rec_pancakes",
+    "rec_oat_cookies",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -143,18 +217,38 @@
    "returned": [
     "rec_pancakes",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_cheese_omelette",
     "rec_rice_pudding",
     "rec_banana_bread",
-    "rec_banana_porridge"
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
+    "rec_yogurt_flatbreads",
+    "rec_onion_omelette",
+    "rec_apple_oat_muffins",
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "expected": [
     "rec_pancakes",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_cheese_omelette",
     "rec_rice_pudding",
     "rec_banana_bread",
-    "rec_banana_porridge"
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
+    "rec_yogurt_flatbreads",
+    "rec_onion_omelette",
+    "rec_apple_oat_muffins",
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -166,19 +260,39 @@
    "query": "everything for banana bread",
    "returned": [
     "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_banana_muffins",
     "rec_pancakes",
+    "rec_banana_oat_pancakes",
     "rec_crepes",
     "rec_cheese_omelette",
+    "rec_yogurt_flatbreads",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_onion_omelette",
+    "rec_cheese_pasta_bake",
+    "rec_apple_oat_muffins",
     "rec_rice_pudding",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "expected": [
     "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_banana_muffins",
     "rec_pancakes",
+    "rec_banana_oat_pancakes",
     "rec_crepes",
     "rec_cheese_omelette",
+    "rec_yogurt_flatbreads",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_onion_omelette",
+    "rec_cheese_pasta_bake",
+    "rec_apple_oat_muffins",
     "rec_rice_pudding",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -189,16 +303,30 @@
   {
    "query": "only an egg",
    "returned": [
+    "rec_onion_omelette",
     "rec_cheese_omelette",
+    "rec_banana_oat_pancakes",
     "rec_crepes",
     "rec_banana_bread",
-    "rec_pancakes"
+    "rec_pancakes",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_banana_muffins",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
+    "rec_onion_omelette",
     "rec_cheese_omelette",
+    "rec_banana_oat_pancakes",
     "rec_crepes",
     "rec_banana_bread",
-    "rec_pancakes"
+    "rec_pancakes",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_banana_muffins",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -210,11 +338,17 @@
    "query": "only a banana",
    "returned": [
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_overnight_oats",
+    "rec_banana_muffins"
    ],
    "expected": [
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_overnight_oats",
+    "rec_banana_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -225,9 +359,15 @@
   {
    "query": "only an onion",
    "returned": [
+    "rec_onion_omelette",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
     "rec_spaghetti_tomato"
    ],
    "expected": [
+    "rec_onion_omelette",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
     "rec_spaghetti_tomato"
    ],
    "set_exact": true,
@@ -239,10 +379,18 @@
   {
    "query": "only oats",
    "returned": [
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_oat_cookies",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_oat_cookies",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -254,19 +402,37 @@
    "query": "flour and milk, no staples assumed",
    "returned": [
     "rec_banana_porridge",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_pancakes",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins",
+    "rec_banana_muffins",
     "rec_cheese_omelette",
     "rec_rice_pudding",
-    "rec_banana_bread"
+    "rec_yogurt_flatbreads",
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake"
    ],
    "expected": [
     "rec_banana_porridge",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
     "rec_pancakes",
+    "rec_overnight_oats",
+    "rec_apple_oat_muffins",
+    "rec_banana_muffins",
     "rec_cheese_omelette",
     "rec_rice_pudding",
-    "rec_banana_bread"
+    "rec_yogurt_flatbreads",
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -287,10 +453,16 @@
   {
    "query": "pasta, tomatoes, vegan",
    "returned": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice"
    ],
    "expected": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -302,10 +474,12 @@
    "query": "flour, milk, egg, no gluten",
    "returned": [
     "rec_cheese_omelette",
+    "rec_onion_omelette",
     "rec_rice_pudding"
    ],
    "expected": [
     "rec_cheese_omelette",
+    "rec_onion_omelette",
     "rec_rice_pudding"
    ],
    "set_exact": true,
@@ -317,12 +491,16 @@
   {
    "query": "egg, milk, cheese, no egg",
    "returned": [
+    "rec_cheese_pasta_bake",
     "rec_rice_pudding",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "expected": [
+    "rec_cheese_pasta_bake",
     "rec_rice_pudding",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -336,13 +514,19 @@
     "rec_crepes",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_wholemeal_pancakes",
+    "rec_overnight_oats"
    ],
    "expected": [
     "rec_crepes",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_banana_porridge",
+    "rec_banana_oat_pancakes",
+    "rec_wholemeal_pancakes",
+    "rec_overnight_oats"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -354,11 +538,17 @@
    "query": "flour, milk, egg, under 20 min",
    "returned": [
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_onion_omelette",
+    "rec_banana_oat_pancakes",
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "expected": [
     "rec_cheese_omelette",
-    "rec_banana_porridge"
+    "rec_onion_omelette",
+    "rec_banana_oat_pancakes",
+    "rec_banana_porridge",
+    "rec_overnight_oats"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -379,10 +569,22 @@
   {
    "query": "pasta night",
    "returned": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
+    "rec_onion_omelette",
+    "rec_yogurt_flatbreads",
+    "rec_cheese_pasta_bake"
    ],
    "expected": [
-    "rec_spaghetti_tomato"
+    "rec_garlic_pasta",
+    "rec_spaghetti_tomato",
+    "rec_tomato_soup",
+    "rec_tomato_rice",
+    "rec_onion_omelette",
+    "rec_yogurt_flatbreads",
+    "rec_cheese_pasta_bake"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -394,14 +596,24 @@
    "query": "flour, milk, egg, sugar, under 0.30 EUR",
    "returned": [
     "rec_pancakes",
+    "rec_banana_muffins",
     "rec_rice_pudding",
+    "rec_yogurt_cake",
     "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_yogurt_flatbreads",
+    "rec_apple_oat_muffins",
     "rec_banana_porridge"
    ],
    "expected": [
     "rec_pancakes",
+    "rec_banana_muffins",
     "rec_rice_pudding",
+    "rec_yogurt_cake",
     "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_yogurt_flatbreads",
+    "rec_apple_oat_muffins",
     "rec_banana_porridge"
    ],
    "set_exact": true,
@@ -414,11 +626,23 @@
    "query": "banana, oats, honey, vegetarian",
    "returned": [
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_banana_muffins",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_banana_porridge",
-    "rec_banana_bread"
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_banana_bread",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_banana_muffins",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,
@@ -429,9 +653,11 @@
   {
    "query": "only rice",
    "returned": [
+    "rec_tomato_rice",
     "rec_rice_pudding"
    ],
    "expected": [
+    "rec_tomato_rice",
     "rec_rice_pudding"
    ],
    "set_exact": true,
@@ -454,19 +680,37 @@
    "query": "flour, milk, banana + a food the graph does not know",
    "returned": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_banana_bread",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_rice_pudding"
+    "rec_rice_pudding",
+    "rec_yogurt_flatbreads",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_apple_oat_muffins"
    ],
    "expected": [
     "rec_banana_porridge",
+    "rec_overnight_oats",
+    "rec_banana_oat_pancakes",
+    "rec_cheese_pasta_bake",
     "rec_crepes",
+    "rec_banana_muffins",
     "rec_banana_bread",
     "rec_pancakes",
     "rec_cheese_omelette",
-    "rec_rice_pudding"
+    "rec_rice_pudding",
+    "rec_yogurt_flatbreads",
+    "rec_oat_cookies",
+    "rec_wholemeal_pancakes",
+    "rec_yogurt_cake",
+    "rec_apple_oat_muffins"
    ],
    "set_exact": true,
    "order_exact": true,

@@ -3,7 +3,7 @@
  "ingredients": {
   "total": 26,
   "with_ciqual_profile": 26,
-  "used_in_recipes": 18
+  "used_in_recipes": 23
  },
  "nutrient_coverage_pct": {
   "kcal": 100.0,
@@ -63,19 +63,23 @@
   "note": "label energy (Open Food Facts) vs the generic CIQUAL profile of the same ingredient; both are shown to the user when they disagree"
  },
  "swaps": {
-  "approved": 5,
+  "approved": 9,
   "each_with_at_least_one_source": true,
   "sources_per_swap": [
    3,
    3,
    3,
    2,
+   1,
+   2,
+   2,
+   1,
    1
   ],
   "pending_fixtures": 2
  },
  "recipes": {
-  "total": 7,
-  "ingredient_lines": 40
+  "total": 20,
+  "ingredient_lines": 121
  }
 }

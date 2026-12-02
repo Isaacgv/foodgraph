@@ -189,7 +189,7 @@ def run(c) -> dict:
         "queries": {"n": n, "top1_correct": top1_ok, "result_set_exact": set_ok, "order_exact": order_ok, "constraint_violations": viol, "explanations_correct": expl_ok,
                     "swap_hints_expected": sub_hint_n, "swap_hints_found": sub_hint_ok, "unknown_food_listed_as_unresolved": unres_ok, "latency_ms_p50": round(lat[n // 2], 1), "latency_ms_p95": round(lat[int(n * .95) - 1], 1)},
         "swap_context_rules": {"recipe_line_x_swap_pairs": pairs, "pairs_handled_correctly": ok_pairs, "invalid_swaps_wrongly_accepted": bad_accept, "valid_swaps_wrongly_rejected": bad_reject},
-        "scaling": {"checks": scal_n, "passed": scal_ok, "what": "per-serving energy unchanged, totals and used-cost scale linearly, for 7 recipes x 4 serving counts"},
+        "scaling": {"checks": scal_n, "passed": scal_ok, "what": f"per-serving energy unchanged, totals and used-cost scale linearly, for {len(REC)} recipes x 4 serving counts"},
         "food_rules": {"cost_lines_checked": rule_lines, "offered_products_that_break_the_rule": rule_viol, "lines_left_unknown_because_nothing_fits": rule_unknown, "rules": len(RULES)},
         "cases": cases,
     }
@@ -198,12 +198,22 @@ def run(c) -> dict:
 def write_doc(r: dict) -> None:
     q, s, sc, fr = r["queries"], r["swap_context_rules"], r["scaling"], r["food_rules"]
     dq = json.loads((ROOT / "evaluation/data_quality.json").read_text()) if (ROOT / "evaluation/data_quality.json").exists() else None
+    mpath = ROOT / "evaluation/mutation.json"
+    if mpath.exists():
+        m = json.loads(mpath.read_text())
+        f, e = m["filter_always_fits"], m["expectations_forget_milk"]
+        mutation = (f"Two deliberate breakages, run by `python evaluation/mutation_check.py`: making the app's food-rule filter always say \"fits\" left "
+                    f"**{f['offered_products_that_break_the_rule']}** offered products that break a rule (instead of 0); making the expectations believe milk has no "
+                    f"allergen made {e['of'] - e['result_sets_exact']} of {e['of']} result sets differ ({e['result_sets_exact']}/{e['of']} exact instead of {e['of']}/{e['of']}). "
+                    "An evaluation that cannot fail would be worthless, so this is checked, not assumed.")
+    else:
+        mutation = "Not run yet: `python evaluation/mutation_check.py`."
     rows = "\n".join(f"| {c['query']} | {', '.join(c['returned']) or '(none)'} | {'✓' if c['set_exact'] and c['order_exact'] else '✗'} | {'✓' if c['explanation_correct'] else '✗'} | {len(c['violations'])} |" for c in r["cases"])
     md = f"""# Evaluation: quality evidence
 
 **Read this first.** These numbers measure whether the software follows its own documented rules (ranking, filters, swap contexts, scaling, food
 rules) against answers **derived by hand from the seed files**, independently of the engine. They do **not** measure whether a recipe is good
-cooking or a swap is good science: there is no gold standard for that, and the seed is small (7 recipes, 26 ingredients, 5 swaps).
+cooking or a swap is good science: there is no gold standard for that, and the seed is small ({len(REC)} recipes, {len(ING)} ingredients, {len(SUBS)} sourced swaps).
 Reproduce: `python evaluation/run_eval.py` (and `python evaluation/data_quality.py`). A test (`tests/test_evaluation.py`) fails if any of this regresses.
 
 ## 1. Recommendations from a pantry ({q['n']} queries)
@@ -260,14 +270,14 @@ For each of {fr['rules']} rules (milk, lactose, gluten, nuts, peanuts, egg, soy,
 
 Gaps shown to users, not hidden: unpriced products ({', '.join(p['unpriced'][:4])}), nutrients CIQUAL reports as "<x" or "traces" ({len(dq['nutrient_missing_examples'])} examples, e.g. {dq['nutrient_missing_examples'][0]}), and origin and additives that most labels do not carry.
 
-## Does the evaluation notice a broken app? (mutation check, run once by hand)
+## Does the evaluation notice a broken app? (mutation check)
 
-Two deliberate breakages were tried and both were caught: making the app's food-rule filter always say "fits" left **38** offered products that break a rule (instead of 0); making the expectations believe milk has no allergen made the result set differ in the lactose query (24/25 exact instead of 25/25). An evaluation that cannot fail would be worthless, so this is stated here.
+{mutation}
 
 ## Known limits of this evaluation
 
 - The expectations come from the same seed the app uses, so they check **internal consistency**, not external truth.
-- 25 queries and 7 recipes are a small sample. Ranking ties are broken by title, which is documented behaviour and not a preference.
+- {q['n']} queries and {len(REC)} recipes are a small sample. Ranking ties are broken by title, which is documented behaviour and not a preference.
 - Nutrition is an ingredient-based estimate (CIQUAL), not a laboratory measurement; cooking changes are not modelled.
 - Prices are crowd-sourced shelf observations from different stores and dates, not a live feed or a single basket.
 """

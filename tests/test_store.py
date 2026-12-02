@@ -23,8 +23,8 @@ def test_committed_store_exists_and_has_the_documented_content(tmp_path):
     copy = tmp_path / "copy.rl"
     shutil.copy(STORE, copy)                                  # one process per file: look at a copy
     nodes, rels = counts(copy)
-    assert nodes["Recipe"] == 7 and nodes["Ingredient"] == 26 and nodes["Product"] == 98 and nodes["PriceObservation"] == 881
-    assert sum(nodes.values()) == 1381 and rels == 2296       # the numbers the README states
+    assert nodes["Recipe"] == 20 and nodes["Ingredient"] == 26 and nodes["Product"] == 98 and nodes["PriceObservation"] == 881 and nodes["Allergen"] == 14
+    assert sum(nodes.values()) == 1497 and rels == 2643       # the numbers the README states
 
 
 def test_committed_store_matches_a_fresh_seed(seed_file, tmp_path):

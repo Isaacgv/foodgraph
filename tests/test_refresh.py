@@ -20,7 +20,7 @@ def test_offline_refresh_publishes_a_good_graph(tmp_path):
     from fastapi.testclient import TestClient
     from backend.api import create_app
     with TestClient(create_app(str(target), str(tmp_path / "run"))) as c:
-        assert c.get("/v1/stats").json()["nodes"]["Recipe"] == 7
+        assert c.get("/v1/stats").json()["nodes"]["Recipe"] == 20
 
 
 def test_failed_gate_leaves_the_live_graph_and_data_untouched(tmp_path):

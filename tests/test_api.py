@@ -33,7 +33,7 @@ def egg_line(c, recipe):
 def test_health_and_stats(client):
     assert client.get("/health").json()["graph"] == "ok"
     s = client.get("/v1/stats").json()
-    assert s["nodes"]["Recipe"] == 7 and s["nodes"]["Product"] >= 90 and s["relationships"] > 2000
+    assert s["nodes"]["Recipe"] == 20 and s["nodes"]["Allergen"] == 14 and s["nodes"]["Product"] >= 90 and s["relationships"] > 2000
 
 
 def test_pantry_search_ranks_and_explains(client):
@@ -48,9 +48,9 @@ def test_pantry_search_ranks_and_explains(client):
 
 def test_search_filters(client):
     veg = client.post("/v1/recipes/search", json={"pantry": [{"id": "ing_rice"}, {"id": "ing_milk_semi"}], "dietary": ["vegan"]}).json()
-    assert veg["results"] == []                                                       # rice pudding has milk: not vegan
+    assert [x["id"] for x in veg["results"]] == ["rec_tomato_rice"]                 # rice pudding has milk: not vegan; tomato rice is
     ok = client.post("/v1/recipes/search", json={"pantry": [{"id": "ing_pasta"}], "dietary": ["vegan"]}).json()
-    assert [x["id"] for x in ok["results"]] == ["rec_spaghetti_tomato"]
+    assert {x["id"] for x in ok["results"]} == {"rec_spaghetti_tomato", "rec_garlic_pasta"}     # the cheese bake is not vegan
     nog = client.post("/v1/recipes/search", json={"pantry": [{"id": "ing_flour_wheat"}], "exclude_allergens": ["gluten"]}).json()
     assert nog["results"] == []
     unk = client.post("/v1/recipes/search", json={"pantry": [{"text": "dragonfruit"}]}).json()

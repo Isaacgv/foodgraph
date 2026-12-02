@@ -33,9 +33,9 @@ def test_graph_questions_beyond_two_hops(seed_file):
     unlock = q(12)                                                   # pantry-gap query: recipes missing exactly one ingredient
     assert unlock[0]["buy_this"] == "Egg" and unlock[0]["recipes_it_unlocks"] == 2 and set(unlock[0]["which"]) == {"Fluffy pancakes", "Simple crêpes"}
     net = q(13)                                                      # ingredient network through shared recipes
-    assert net[0]["recipes"] >= net[-1]["recipes"] and {net[0]["ingredient"], net[0]["used_together_with"]} <= {"Butter (80% fat, unsalted)", "Egg", "Semi-skimmed milk", "Wheat flour (T55)"}
+    assert net[0]["recipes"] >= net[-1]["recipes"] and {net[0]["ingredient"], net[0]["used_together_with"]} <= {"Baking powder", "Butter (80% fat, unsalted)", "Egg", "Semi-skimmed milk", "Wheat flour (T55)"}
     journey = q(14)                                                  # product -> ingredient -> recipe -> dish kind -> swap -> source
-    assert {r["recipe"] for r in journey} == {"Banana bread", "Fluffy pancakes"} and any(r["swap"] == "sub_egg_flax" and r["recipe"] == "Fluffy pancakes" for r in journey)
+    assert {"Banana bread", "Fluffy pancakes"} <= {r["recipe"] for r in journey} and any(r["swap"] == "sub_egg_flax" and r["recipe"] == "Fluffy pancakes" for r in journey)
     assert not any(r["swap"] == "sub_egg_banana" and r["recipe"] == "Fluffy pancakes" for r in journey)    # the context rule, seven hops from a barcode
 
 
