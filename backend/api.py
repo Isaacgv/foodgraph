@@ -29,6 +29,7 @@ from backend.sessions import AuthError, Workspaces
 
 ROOT = Path(__file__).resolve().parent.parent
 CALC_VERSION = "foodgraph-calc/0.1"
+WEB_DIR = Path(__file__).resolve().parent / "web"           # the built frontend (npm run build:web), committed so users need no Node
 STAPLES = ["ing_salt", "ing_water"]
 DIET_ORDER = ["vegan", "vegetarian"]
 ALLERGEN_RULES = {"gluten", "milk", "egg", "nuts", "soybeans", "peanuts", "fish", "sesame-seeds"}
@@ -624,7 +625,30 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
             return c.adapter.review(cid, req.decision, req.rationale, c.user)
         return await on_graph(run, x_workspace, log=True)
 
-    return app
+    # ---- one-port mode: the built web app is served by the API itself, so running FoodGraph needs Python only ----
+    if WEB_DIR.joinpath("index.html").exists():
+        from fastapi.staticfiles import StaticFiles
+        app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")   # mounted last: API routes win
+    return _StripApiPrefix(app)
+
+
+class _StripApiPrefix:
+    """The web app calls /api/...; in development Vite's proxy strips the prefix, in one-port mode this does the same.
+    Behaves like the wrapped FastAPI app for everything else (TestClient, attribute access)."""
+
+    def __init__(self, inner: FastAPI):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket") and (scope["path"] == "/api" or scope["path"].startswith("/api/")):
+            scope = dict(scope)
+            scope["path"] = scope["path"][4:] or "/"
+            if scope.get("raw_path"):
+                scope["raw_path"] = scope["raw_path"][4:] or b"/"
+        await self.inner(scope, receive, send)
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
 
 
 def _default() -> FastAPI:

@@ -23,3 +23,8 @@ jobs:
           python -m venv .venv && .venv/bin/pip install -e '.[dev]'
           cd frontend && npm install && npx tsc --noEmit && npm run build
           npx playwright test
+      - name: built web app in backend/web matches frontend/ (run npm run build:web and commit it)
+        run: |
+          cd frontend && npm run build:web
+          git status --porcelain ../backend/web
+          test -z "$(git status --porcelain ../backend/web)"

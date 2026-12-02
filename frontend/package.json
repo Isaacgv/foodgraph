@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:web": "tsc --noEmit && vite build --outDir ../backend/web --emptyOutDir",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test"
   },
