@@ -16,7 +16,12 @@ import relate
 ROOT = Path(__file__).resolve().parent.parent.parent
 SEED, PROC = ROOT / "data" / "seed", ROOT / "data" / "processed"
 ALLERGEN_ALIAS = {"eggs": "egg"}   # Open Food Facts says "eggs"; the app says "egg"
-LABELS = ["Ingredient", "Recipe", "RecipeIngredient", "Product", "NutritionProfile", "PriceObservation", "Store", "Brand", "OriginClaim",
+# The 14 allergens EU law requires on labels (Regulation 1169/2011, Annex II), with Open Food Facts' tag names. Only these become
+# Allergen nodes; any other tag a label carries stays as declared text on the product.
+ALLERGENS = {"gluten": "Gluten (cereals)", "crustaceans": "Crustaceans", "egg": "Egg", "fish": "Fish", "peanuts": "Peanuts", "soybeans": "Soy",
+             "milk": "Milk", "nuts": "Tree nuts", "celery": "Celery", "mustard": "Mustard", "sesame-seeds": "Sesame", "sulphur-dioxide-and-sulphites": "Sulphites",
+             "lupin": "Lupin", "molluscs": "Molluscs"}
+LABELS = ["Allergen", "Ingredient", "Recipe", "RecipeIngredient", "Product", "NutritionProfile", "PriceObservation", "Store", "Brand", "OriginClaim",
           "Substitution", "CulinaryContext", "Source", "Contribution", "Review"]
 
 
@@ -29,6 +34,13 @@ def num(v):
         return float(v) if v not in ("", None) else None
     except ValueError:
         return None
+
+
+def link_allergens(run, barcode: str, declared: list[str], traces: list[str]) -> None:
+    """Product -DECLARES_ALLERGEN-> Allergen for what the label declares, -MAY_CONTAIN-> for "may contain traces of"."""
+    for rel, codes in (("DECLARES_ALLERGEN", declared), ("MAY_CONTAIN", traces)):
+        for code in sorted({c for c in codes if c in ALLERGENS}):
+            run(f"MATCH (p:Product {{barcode:$b}}), (a:Allergen {{id:$a}}) MERGE (p)-[:{rel}]->(a)", {"b": barcode, "a": "allergen_" + code})
 
 
 def seed(store: str) -> dict:
@@ -53,9 +65,13 @@ def seed(store: str) -> dict:
         run("MERGE (n:Source {id:$id}) SET n.name=$title, n.title=$title, n.publisher=$publisher, n.url=$url, n.license=$license, n.kind=$kind, n.retrieved=$retrieved, n.note=$note", s)
     for ctx in recipes["contexts"]:
         run("MERGE (n:CulinaryContext {id:$id}) SET n.name=$name, n.dish_type=$dish_type, n.culinary_function=$function", ctx)
+    for code, name in ALLERGENS.items():
+        run("MERGE (a:Allergen {id:$id}) SET a.code=$code, a.name=$name, a.regulation='EU 1169/2011 Annex II'", {"id": "allergen_" + code, "code": code, "name": name})
     for i in ings:
         run("MERGE (n:Ingredient {id:$id}) SET n.name=$name, n.category=$category, n.aliases=$aliases, n.dietary=$dietary, n.allergens=$allergens, n.g_per_ml=$g_per_ml, n.unit=$unit, n.unit_g=$unit_g, n.status='approved', n.ignore_price=$ign",
             {**{k: i.get(k) for k in ("id", "name", "category", "dietary", "allergens", "g_per_ml", "unit", "unit_g")}, "aliases": i["aliases"], "ign": bool(i.get("ignore_price"))})
+        for code in i.get("allergens", []):
+            run("MATCH (n:Ingredient {id:$i}), (a:Allergen {id:$a}) MERGE (n)-[:CONTAINS_ALLERGEN]->(a)", {"i": i["id"], "a": "allergen_" + code})
     for n in nutrition:
         pid = "nut_" + n["ingredient_id"]
         props = {k: num(n[k]) for k in ("kcal", "protein_g", "carbs_g", "fat_g", "sugars_g", "fiber_g", "saturated_fat_g", "salt_g")}
@@ -86,6 +102,7 @@ def seed(store: str) -> dict:
              "adds": [x for x in p["additives"].split(";") if x], "lf": "no-lactose" in p["labels"] or "lactose-free" in p["labels"], "cf": "no-colorings" in p["labels"] or "no-colourings" in p["labels"], "ad": bool(p["allergens"] or p["ingredients_text"]),
              "labels": [x for x in p["labels"].split(";") if x], "countries": [x for x in p["countries"].split(";") if x], "nova": num(p["nova"]), "ns": p["nutriscore"], "ret": p["retrieved"]})
         run("MATCH (p:Product {barcode:$b}), (i:Ingredient {id:$i}), (s:Source {id:'src_off'}) MERGE (p)-[:INSTANCE_OF]->(i) MERGE (p)-[:SUPPORTED_BY]->(s)", {"b": p["barcode"], "i": p["ingredient_id"]})
+        link_allergens(run, p["barcode"], [ALLERGEN_ALIAS.get(x, x) for x in p["allergens"].split(";")], [ALLERGEN_ALIAS.get(x, x) for x in p["traces"].split(";")])
         if brand:
             run("MERGE (b:Brand {id:$id}) SET b.name=$name", {"id": "brand_" + slug(brand), "name": brand})
             run("MATCH (p:Product {barcode:$b}), (b:Brand {id:$id}) MERGE (p)-[:HAS_BRAND]->(b)", {"b": p["barcode"], "id": "brand_" + slug(brand)})

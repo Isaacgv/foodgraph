@@ -99,7 +99,7 @@ NOTE = "Estimates from dated public data (CIQUAL, Open Food Facts, Open Prices);
 def graph_stats() -> dict:
     """What is in the graph (node counts by kind, relationships) and which food rules and sources exist. Call first to see the scope."""
     s = _call("get", "/v1/stats")
-    return {"nodes": s.get("nodes"), "relationships": s.get("relationships"), "food_rules": sorted(RULES), "scope": "7 recipes, 26 ingredients, 98 real French products with dated prices, 5 sourced swaps. Prices: France, EUR.", "note": NOTE}
+    return {"nodes": s.get("nodes"), "relationships": s.get("relationships"), "food_rules": sorted(RULES), "scope": "20 recipes, 26 ingredients, 98 real French products with dated prices, 9 sourced swaps, the 14 EU allergens as graph nodes. Prices: France, EUR.", "note": NOTE}
 
 
 @mcp.tool()
@@ -133,7 +133,7 @@ def search_recipes(pantry: list[str], max_minutes: int | None = None, diet: str 
     if "error" in r:
         return r
     why = "" if r["results"] else ("No recipe matches. Active filters: " + (", ".join(filter(None, [f"avoid {av}" if av else "", f"diet {diet}" if diet else "", f"max {max_minutes} min" if max_minutes else "",
-                                                                                                             f"max {max_cost_per_serving} EUR/serving" if max_cost_per_serving else ""])) or "none") + ". Try fewer filters or more ingredients; the seed has only 7 recipes.")
+                                                                                                             f"max {max_cost_per_serving} EUR/serving" if max_cost_per_serving else ""])) or "none") + ". Try fewer filters or more ingredients; the seed has only 20 recipes.")
     return {"unresolved_foods": [u["text"] for u in r["unresolved"]], "why_empty": why, "recipes": [
         {"id": x["id"], "title": x["title"], "you_have": f"{len(x['matched'])} of {len(x['matched']) + len(x['missing'])}", "you_still_need": [m["name"] for m in x["missing"]],
          "documented_swaps_that_fill_a_gap": [f"{s['missing_name']} -> {' + '.join(s['use'])}" for s in x["could_substitute"]], "minutes": x["minutes"], "servings": x["servings"],

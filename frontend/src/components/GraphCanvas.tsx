@@ -111,7 +111,7 @@ export default function GraphCanvas({ focus, highlight = [], hidden = [], onSele
 }
 
 export function Legend() {
-  const items = ["Recipe", "Ingredient", "Product", "Substitution", "CulinaryContext", "Source", "PriceObservation", "Contribution"];
+  const items = ["Recipe", "Ingredient", "Product", "Substitution", "CulinaryContext", "Source", "PriceObservation", "Contribution", "Allergen"];
   return (
     <div className="legend" aria-label="Legend">
       {items.map((k) => <span key={k}><i style={{ background: NODE_COLOR[k] }} />{k}</span>)}
