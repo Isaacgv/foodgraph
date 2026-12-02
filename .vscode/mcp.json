@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "foodgraph": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "backend.mcp_server"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

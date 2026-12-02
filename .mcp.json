@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "foodgraph": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "backend.mcp_server"]
+    }
+  }
+}
