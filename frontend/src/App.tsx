@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, getToken } from "./api";
+import { api, getToken, type Freshness } from "./api";
 import { Toast } from "./components/bits";
 import type { PantryItem } from "./components/Pantry";
 import Community from "./views/Community";
@@ -34,7 +34,8 @@ export default function App() {
   const [who, setWho] = useState<{ role: string | null; workspace: string | null }>({ role: null, workspace: null });
   const [fatal, setFatal] = useState("");
 
-  const refreshWho = useCallback(() => { api.stats().then((s) => setWho({ role: s.role, workspace: s.workspace })).catch(() => undefined); }, []);
+  const [fresh, setFresh] = useState<Freshness | null>(null);
+  const refreshWho = useCallback(() => { api.stats().then((s) => { setWho({ role: s.role, workspace: s.workspace }); setFresh(s.freshness); }).catch(() => undefined); }, []);
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
     window.addEventListener("hashchange", onHash);
@@ -79,10 +80,24 @@ export default function App() {
       </main>
       <footer>
         <p><b>Not medical or allergy advice.</b> Numbers are estimates; what is unknown is shown as unknown. Always read the product label.</p>
+        {fresh?.fetched && <DataFreshness f={fresh} />}
         <details><summary>Data and credits</summary>
           <p>Open Food Facts and Open Prices (ODbL, © contributors), CIQUAL 2025 (Anses, Licence Ouverte 2.0), Wikidata (CC0). Swap facts come from the university extension pages cited on each swap. Emoji are system glyphs.</p></details>
       </footer>
       {msg && <Toast text={msg} onDone={() => setMsg("")} />}
     </>
+  );
+}
+
+const day = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+// How fresh the data is, read from the graph (dataset sources and price observations), so it changes when the data is refreshed.
+function DataFreshness({ f }: { f: Freshness }) {
+  const p = f.prices;
+  return (
+    <p className="small fresh">
+      <b>Data fetched {day(f.fetched!)}</b> ({f.datasets.map((d) => d.name.replace(/^Table de composition nutritionnelle des aliments /, "")).join(", ")}).
+      {p.newest && <> Newest price observed {day(p.newest)}; {p.in_the_year_before_fetch} of {p.total} prices are from the year before the fetch, and every price shows its own date.</>}
+    </p>
   );
 }
