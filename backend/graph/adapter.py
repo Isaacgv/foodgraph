@@ -22,8 +22,51 @@ def fold(s: str) -> str:
     return " ".join(re.split(r"[^a-z0-9]+", "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c)))).strip()
 
 
+def fuzzy_terms(folded: str) -> str:
+    """Lucene fuzzy terms for a folded query: edit distance 1 for words under 8 letters, 2 for longer ones; words under 4 letters are left out.
+    Distance 2 on short words is too loose for food (salmon~2 matches almond)."""
+    return " ".join(f"{w}~{1 if len(w) < 8 else 2}" for w in folded.split() if len(w) >= 4 and w.isalnum())
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# "What connects them?": the relationships a path may use (no sources, prices, brands or stores: those would link anything to anything).
+CONNECT_RELS = "REQUIRES|REFERS_TO|INSTANCE_OF|IN_CONTEXT|HAS_SUBSTITUTION|REPLACEMENT|VALID_FOR|CONTAINS_ALLERGEN|DECLARES_ALLERGEN|MAY_CONTAIN"
+CONNECT_MAX_HOPS = 5
+CONNECT_QUERY = f"""MATCH (a) WHERE a.id = $a
+MATCH (b) WHERE b.id = $b
+MATCH p = ALL SHORTEST (a)(()-[:{CONNECT_RELS}]-(x WHERE (x.status IS NULL OR x.status IN ['approved', 'declared'])
+                                                    AND (NOT x:Allergen OR x.id = $b) AND (NOT x:Product OR x.id = $b))){{1,{CONNECT_MAX_HOPS}}}(b)
+RETURN p LIMIT $n"""
+
+
+# How each relationship reads, forwards and backwards. A recipe line (RecipeIngredient) between REQUIRES and REFERS_TO is folded into "uses 30 g of".
+VERBS = {
+    "INSTANCE_OF": ("is a shop product for", "is sold as"), "IN_CONTEXT": ("is a kind of", "includes"),
+    "HAS_SUBSTITUTION": ("can be replaced by", "replaces"), "REPLACEMENT": ("uses", "is used by"),
+    "VALID_FOR": ("is documented for", "has the documented swap"), "CONTAINS_ALLERGEN": ("contains the allergen", "is in"),
+    "DECLARES_ALLERGEN": ("declares", "is declared by"), "MAY_CONTAIN": ("may contain", "may be in"),
+    "REQUIRES": ("needs the line", "is a line of"), "REFERS_TO": ("is", "is the ingredient of the line"),
+}
+
+
+def phrase_path(steps: list[dict], rels: list[dict]) -> dict:
+    """The path as words: the things on it and the verb between each pair, with recipe lines folded into their quantity."""
+    things, verbs, i = [steps[0]], [], 0
+    while i < len(rels):
+        mid = steps[i + 1]
+        if mid["label"] == "RecipeIngredient" and i + 1 < len(rels):
+            a, b = rels[i], rels[i + 1]
+            if a["type"] == "REQUIRES" and b["type"] == "REFERS_TO" and a["forward"] and b["forward"]:
+                verbs.append(f"uses {mid['name']} of"); things.append(steps[i + 2]); i += 2; continue
+            if a["type"] == "REFERS_TO" and b["type"] == "REQUIRES" and not a["forward"] and not b["forward"]:
+                verbs.append(f"is used ({mid['name']}) in"); things.append(steps[i + 2]); i += 2; continue
+        fwd, back = VERBS.get(rels[i]["type"], (rels[i]["type"].lower(), rels[i]["type"].lower()))
+        verbs.append(fwd if rels[i]["forward"] else back); things.append(mid); i += 1
+    text = things[0]["name"] + "".join(f" {v} {t['name']}" for v, t in zip(verbs, things[1:]))
+    return {"things": things, "verbs": verbs, "text": text}
 
 
 class GraphAdapter:
@@ -77,13 +120,73 @@ class GraphAdapter:
             RETURN r.id AS id""", {"ids": recipe_ids, "codes": codes}, purpose="Recipes that contain an allergen you avoid (Ingredient -CONTAINS_ALLERGEN-> Allergen)")
         return {r["id"] for r in rows}
 
+    def connection(self, a_id: str, b_id: str, max_paths: int = 6, timeout_s: float = 2.0) -> dict:
+        """What connects two things? Relate's ALL SHORTEST path selector over the knowledge relationships.
+
+        Only reviewed nodes may sit in the middle of a path (a pending suggestion or a draft never connects anything),
+        and allergens and products only as an end, so they cannot act as shortcuts between unrelated things."""
+        ends = {r["key"]: r for r in self._rows(
+            "MATCH (n) WHERE n.id IN [$a, $b] OR n.barcode IN [$a, $b] RETURN coalesce(n.barcode, n.id) AS key, n.id AS id, labels(n)[0] AS label, coalesce(n.title, n.name, n.id) AS name",
+            {"a": a_id, "b": b_id}, "Find the two ends")}
+        for k in (a_id, b_id):
+            if k not in ends and not any(e["id"] == k for e in ends.values()):
+                raise NotFound(k)
+        a = ends.get(a_id) or next(e for e in ends.values() if e["id"] == a_id)
+        b = ends.get(b_id) or next(e for e in ends.values() if e["id"] == b_id)
+        if a["id"] == b["id"]:
+            raise ValueError("pick two different things")
+        prev = self._conn.statement_timeout
+        self._conn.statement_timeout = timeout_s
+        try:
+            rows = self._rows(CONNECT_QUERY, {"a": a["id"], "b": b["id"], "n": max_paths * 4},
+                              f"Shortest paths between the two (ALL SHORTEST, at most {CONNECT_MAX_HOPS} hops, reviewed nodes only)")
+        except relate.Error as exc:
+            if "timed out" in str(exc):
+                raise ValueError(f"no answer within {timeout_s:g} s: try two things that are closer") from None
+            raise
+        finally:
+            self._conn.statement_timeout = prev
+        graph: dict = {"nodes": {}, "edges": {}}
+        paths, seen = [], set()
+        for r in rows:
+            p = r["p"]
+            sig = tuple(str(n.id) for n in p.nodes)
+            if sig in seen:          # two relationships between the same pair (declares and may contain) give the same walk
+                continue
+            seen.add(sig)
+            console_value(p, graph)
+            props = [dict(n.items()) for n in p.nodes]
+            steps = [{"key": str(n.id), "id": d.get("id") or d.get("barcode"), "label": list(n.labels)[0], "name": d.get("title") or d.get("name") or d.get("id")} for n, d in zip(p.nodes, props)]
+            rels = [{"type": rel.type, "forward": str(rel.start_node) == steps[i]["key"]} for i, rel in enumerate(p.relationships)]
+            paths.append({"steps": steps, "rels": rels, **phrase_path(steps, rels)})
+            if len(paths) == max_paths:
+                break
+        return {"from": {k: a[k] for k in ("id", "label", "name")}, "to": {k: b[k] for k in ("id", "label", "name")},
+                "hops": len(paths[0]["rels"]) if paths else None, "paths": paths, "max_hops": CONNECT_MAX_HOPS,
+                "graph": {"nodes": list(graph["nodes"].values()), "edges": list(graph["edges"].values())}}
+
     def ping(self) -> bool:
         return bool(self._rows("RETURN 1 AS ok"))
 
     def stats(self) -> dict:
         nodes = {r["l"]: r["n"] for r in self._rows("MATCH (n) RETURN labels(n)[0] AS l, count(*) AS n ORDER BY l")}
         rels = self._rows("MATCH ()-[r]->() RETURN count(r) AS n")[0]["n"]
-        return {"nodes": nodes, "relationships": rels}
+        return {"nodes": nodes, "relationships": rels, "freshness": self.freshness()}
+
+    def freshness(self) -> dict:
+        """How fresh the data is, read from the graph: when each public dataset was fetched, and how recent the prices are."""
+        datasets = self._rows("MATCH (s:Source {kind: 'dataset'}) RETURN s.name AS name, s.retrieved AS retrieved ORDER BY name", purpose="When each public dataset was fetched")
+        fetched = max((d["retrieved"] for d in datasets if d["retrieved"]), default=None)
+        since = None
+        if fetched:
+            y, m, d = (int(x) for x in fetched.split("-"))
+            since = f"{y - 1:04d}-{m:02d}-{28 if (m, d) == (2, 29) else d:02d}"      # one year earlier (29 Feb has no twin)
+        p = self._rows("""MATCH (o:PriceObservation)
+                          RETURN count(o) AS total, min(o.observed_at) AS oldest, max(o.observed_at) AS newest,
+                                 count(CASE WHEN o.observed_at >= $since THEN 1 END) AS recent""",
+                       {"since": since or "9999"}, "How recent the prices are")[0]
+        return {"fetched": fetched, "datasets": datasets,
+                "prices": {"total": p["total"], "oldest": p["oldest"], "newest": p["newest"], "since": since, "in_the_year_before_fetch": p["recent"]}}
 
     # ---- ingredients --------------------------------------------------------------------
     def ingredients(self) -> list[dict]:
@@ -108,7 +211,16 @@ class GraphAdapter:
                     p = r["p"]
                     if p["id"] not in out:
                         out[p["id"]] = {"id": p["id"], "name": p["name"], "match": "text", "score": round(float(r["score"]), 3), "status": p.get("status")}
-        return sorted(out.values(), key=lambda x: (x["match"] != "exact", -x["score"]))[:limit]
+        if not out:      # nothing at all: maybe a typo ("bananna", "yogourt"). Only suggested, never picked for the user.
+            fuzzy = fuzzy_terms(q)
+            if fuzzy:
+                for r in self._rows("CALL db.index.fulltext.queryNodes('ingredient_search', $q) YIELD node, score RETURN properties(node) AS p, score ORDER BY score DESC LIMIT $n",
+                                    {"q": fuzzy, "n": limit}, "Nothing matched: full-text search again, tolerating one typo per word (two in long words)"):
+                    p = r["p"]
+                    if p.get("status") in ("approved", "pending_review"):
+                        out[p["id"]] = {"id": p["id"], "name": p["name"], "match": "spelling", "score": round(float(r["score"]), 3), "status": p.get("status")}
+        order = {"exact": 0, "text": 1, "spelling": 2}
+        return sorted(out.values(), key=lambda x: (order[x["match"]], -x["score"]))[:limit]
 
     def ingredient_facts(self, ids: list[str]) -> dict[str, dict]:
         """Per ingredient: conversion data, CIQUAL profile and priced products (with their observations)."""

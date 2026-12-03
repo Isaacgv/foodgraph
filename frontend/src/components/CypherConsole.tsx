@@ -23,7 +23,7 @@ function Cell({ v }: { v: unknown }) {
   return <>{short(String(v))}</>;
 }
 
-function ResultGraph({ nodes, edges }: { nodes: CyNode[]; edges: CyEdge[] }) {
+export function ResultGraph({ nodes, edges, height = 380, label }: { nodes: CyNode[]; edges: CyEdge[]; height?: number; label?: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!box.current) return;
@@ -42,7 +42,7 @@ function ResultGraph({ nodes, edges }: { nodes: CyNode[]; edges: CyEdge[] }) {
     c.layout({ name: "cose", animate: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 70, fit: true, padding: 24, boundingBox: { x1: 0, y1: 0, w, h } } as cytoscape.LayoutOptions).run();
     return () => c.destroy();
   }, [nodes, edges]);
-  return <div ref={box} className="cy" style={{ height: 380 }} role="img" aria-label={`Graph of the result: ${nodes.length} nodes and ${edges.length} relationships`} />;
+  return <div ref={box} className="cy" style={{ height }} role="img" aria-label={label ?? `Graph of the result: ${nodes.length} nodes and ${edges.length} relationships`} />;
 }
 
 // Your own Cypher against the Relate graph. Read-only: write clauses are refused, a sandbox runs it in a transaction that is always

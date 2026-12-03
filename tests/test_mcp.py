@@ -32,7 +32,7 @@ async def with_session(fn, seed_file):
 def test_tools_are_listed_and_instructions_set_the_rules(seed_file):
     async def fn(s, init, call):
         names = {t.name for t in (await s.list_tools()).tools}
-        assert {"search_recipes", "get_recipe", "product_info", "find_ingredient", "graph_neighborhood", "graph_stats", "list_recipes"} <= names
+        assert {"search_recipes", "get_recipe", "product_info", "find_ingredient", "graph_neighborhood", "graph_stats", "list_recipes", "what_connects"} <= names
         assert "Answer ONLY from tool results" in init.instructions and "unknown" in init.instructions
         assert not any(n.startswith(("create", "approve", "write", "delete")) for n in names)       # read-only
     run(with_session(fn, seed_file))
@@ -65,6 +65,8 @@ def test_product_and_graph_tools(seed_file):
         assert miss.get("error") or miss.get("found") is False
         g = await call("graph_neighborhood", node_id="sub_egg_flax")
         assert any("SUPPORTED_BY" in e for e in g["relationships"]) and any("VALID_FOR" in e for e in g["relationships"])
+        w = await call("what_connects", a="rec_pancakes", b="allergen_milk")
+        assert w["steps"] == 3 and any("contains the allergen Milk" in c for c in w["chains"])
         unknown = await call("find_ingredient", query="dragonfruit")
         assert unknown["found"] is False
     run(with_session(fn, seed_file))

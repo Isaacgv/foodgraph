@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 
 from backend import providers, schemas
 from backend.calculations import engine as calc
@@ -415,6 +415,16 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
                     "additives": [{"code": a.upper(), "class": additive_class(a), "colour": is_colour(a)} for a in p.get("additives") or []], "additives_note": "Classes are approximate, from the E-number range. No additives listed means none were recorded, not that none exist.",
                     "labels": {"lactose_free": bool(p.get("lactose_free_label")), "colourings_free": bool(p.get("colourings_free_label"))}}
         return await on_graph(run, x_workspace, log=True)
+
+    @app.get("/v1/graph/connect")
+    async def graph_connect(a: str = Query(..., min_length=1, max_length=80), b: str = Query(..., min_length=1, max_length=80), x_workspace: str | None = Header(None)):
+        """What connects two things: Relate's ALL SHORTEST over the knowledge relationships, through reviewed nodes only."""
+        rate("connect:" + (x_workspace or "anon")[:80], 60)
+        return await on_graph(lambda c: c.adapter.connection(a, b), x_workspace, log=True)
+
+    @app.get("/v1/allergens")
+    async def allergens(x_workspace: str | None = Header(None)):
+        return await on_graph(lambda c: {"allergens": c.adapter._rows("MATCH (a:Allergen) RETURN a.id AS id, a.code AS code, a.name AS name ORDER BY a.name", purpose="The 14 EU allergens")}, x_workspace)
 
     @app.get("/v1/graph/{node_id}")
     async def graph_node(node_id: str, limit: int = 40, x_workspace: str | None = Header(None)):

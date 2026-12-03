@@ -106,3 +106,12 @@ td select { font-size: .85rem; padding: 6px 8px; min-width: 150px; max-width: 10
 .cy-table th { position: sticky; top: 0; background: var(--soft); }
 .cy-node { display: inline-block; border: 2px solid; border-radius: 999px; padding: 0 7px; white-space: nowrap; }
 .cy-rel { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+
+/* What connects them? */
+.connect-form { align-items: end; gap: 10px; margin: 10px 0; }
+.connect-form label { display: flex; flex-direction: column; gap: 4px; min-width: 220px; flex: 1; }
+.paths { padding-left: 20px; margin: 6px 0 10px; line-height: 2; }
+.paths .verb { color: var(--muted); font-size: .9rem; }
+
+/* data freshness in the footer */
+.fresh { margin: 4px 0 8px; }

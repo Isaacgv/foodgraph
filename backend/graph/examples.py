@@ -54,4 +54,9 @@ EXAMPLES: list[tuple[str, dict, str]] = [
     ("Which products declare the same allergen as an ingredient contains, and which only 'may contain' it?", {"ing": "ing_flour_wheat"},
      "MATCH (:Ingredient {id: $ing})-[:CONTAINS_ALLERGEN]->(a:Allergen)<-[rel:DECLARES_ALLERGEN|MAY_CONTAIN]-(p:Product) "
      "RETURN a.name AS allergen, type(rel) AS how, count(p) AS products, collect(p.name)[..4] AS examples ORDER BY allergen, how"),
+    ("What connects two things? Every shortest path, through reviewed nodes only (the app's 'What connects them?')", {"a": "ing_banana", "b": "rec_pancakes"},
+     "MATCH (a {id: $a}), (b {id: $b}) "
+     "MATCH p = ALL SHORTEST (a)(()-[:REQUIRES|REFERS_TO|INSTANCE_OF|IN_CONTEXT|HAS_SUBSTITUTION|REPLACEMENT|VALID_FOR|CONTAINS_ALLERGEN]-"
+     "(x WHERE x.status IS NULL OR x.status = 'approved')){1,5}(b) "
+     "RETURN length(p) AS hops, [n IN nodes(p) | coalesce(n.title, n.name)] AS via"),
 ]

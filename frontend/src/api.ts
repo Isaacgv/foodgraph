@@ -34,6 +34,16 @@ export interface CyNode { key: string; labels: string[]; props: Record<string, u
 export interface CyEdge { key: string; type: string; source: string; target: string; props: Record<string, unknown> }
 export interface CypherExample { title: string; params: Record<string, unknown>; query: string }
 export interface CypherResult { columns: string[]; rows: Record<string, unknown>[]; truncated: boolean; ms: number; graph: { nodes: CyNode[]; edges: CyEdge[] }; graph_of: string; limits: { max_rows: number; timeout_s: number } }
+export interface Freshness {
+  fetched: string | null; datasets: { name: string; retrieved: string | null }[];
+  prices: { total: number; oldest: string | null; newest: string | null; since: string | null; in_the_year_before_fetch: number };
+}
+export interface PathStep { key: string; id: string; label: string; name: string }
+export interface Connection {
+  from: { id: string; label: string; name: string }; to: { id: string; label: string; name: string }; hops: number | null; max_hops: number;
+  paths: { steps: PathStep[]; rels: { type: string; forward: boolean }[]; things: PathStep[]; verbs: string[]; text: string }[];
+  graph: { nodes: CyNode[]; edges: CyEdge[] }; queries?: QueryInfo[];
+}
 export interface GNode { id?: string; barcode?: string; name?: string; _labels: string[]; [k: string]: unknown }
 export interface GEdge { type: string; source: string; target: string; props: Record<string, unknown> }
 export interface Candidate { candidate_id: string; provider: string; external_id: string; name: string; scientific_name?: string; group?: string; values?: Record<string, number>; texts?: Record<string, string>; barcode?: string; brand?: string; quantity_text?: string; preparation_note?: string; match_score?: number; kcal_100?: number }
@@ -73,7 +83,7 @@ export const api = {
   session: async () => { const s = await post<{ token: string; workspace_id: string }>("/v1/demo/session"); setToken(s.token); return s; },
   role: async (role: string) => { const r = await post<{ token: string }>("/v1/demo/role" + qs({ role })); setToken(r.token); return r; },
   reset: () => post<{ reset: boolean }>("/v1/demo/reset"),
-  stats: () => call<{ nodes: Record<string, number>; relationships: number; workspace: string | null; role: string | null }>("/v1/stats"),
+  stats: () => call<{ nodes: Record<string, number>; relationships: number; workspace: string | null; role: string | null; freshness: Freshness }>("/v1/stats"),
   ingredients: (q = "") => call<{ ingredients?: { id: string; name: string; category: string; status?: string }[]; matches?: { id: string; name: string; match: string; score: number }[]; found?: boolean; note?: string; queries?: QueryInfo[] }>("/v1/ingredients" + (q ? qs({ q }) : "")),
   recipes: () => call<{ recipes: { id: string; title: string; servings: number; minutes: number | null; cuisine: string; status?: string }[] }>("/v1/recipes"),
   search: (b: object) => post<SearchResult>("/v1/recipes/search", b),
@@ -88,6 +98,8 @@ export const api = {
   draftRecipe: (b: object) => post<{ id: string; status: string; note: string }>("/v1/recipes/drafts", b),
   contributions: () => call<{ contributions: Contribution[]; viewer: { role: string | null; user: string | null } }>("/v1/contributions"),
   contribute: (b: object) => post<{ contribution_id: string; substitution_id: string; status: string; note: string }>("/v1/contributions", b),
+  connect: (a: string, b: string) => call<Connection>("/v1/graph/connect" + qs({ a, b })),
+  allergens: () => call<{ allergens: { id: string; code: string; name: string }[] }>("/v1/allergens"),
   cypherExamples: () => call<{ examples: CypherExample[]; limits: { max_rows: number; timeout_s: number } }>("/v1/cypher/examples"),
   cypher: (query: string, params: Record<string, unknown>) => post<CypherResult>("/v1/cypher", { query, params }),
   review: (id: string, decision: string, rationale: string) => post<{ status: string }>(`/v1/contributions/${id}/reviews`, { decision, rationale }),

@@ -99,7 +99,7 @@ NOTE = "Estimates from dated public data (CIQUAL, Open Food Facts, Open Prices);
 def graph_stats() -> dict:
     """What is in the graph (node counts by kind, relationships) and which food rules and sources exist. Call first to see the scope."""
     s = _call("get", "/v1/stats")
-    return {"nodes": s.get("nodes"), "relationships": s.get("relationships"), "food_rules": sorted(RULES), "scope": "20 recipes, 26 ingredients, 98 real French products with dated prices, 9 sourced swaps, the 14 EU allergens as graph nodes. Prices: France, EUR.", "note": NOTE}
+    return {"nodes": s.get("nodes"), "relationships": s.get("relationships"), "freshness": s.get("freshness"), "food_rules": sorted(RULES), "scope": "20 recipes, 26 ingredients, 98 real French products with dated prices, 9 sourced swaps, the 14 EU allergens as graph nodes. Prices: France, EUR.", "note": NOTE}
 
 
 @mcp.tool()
@@ -115,7 +115,7 @@ def find_ingredient(query: str) -> dict:
     r = _call("get", "/v1/ingredients", params={"q": query})
     if "error" in r:
         return r
-    return {"query": query, "found": r.get("found"), "matches": r.get("matches", []), "note": r.get("note") or "", "tip": "Exact matches are safe to use; 'text' matches are candidates, ask the user if unsure."}
+    return {"query": query, "found": r.get("found"), "matches": r.get("matches", []), "note": r.get("note") or "", "tip": "Exact matches are safe to use; 'text' matches are candidates and 'spelling' matches are typo guesses: ask the user before using either."}
 
 
 @mcp.tool()
@@ -214,6 +214,18 @@ def graph_neighborhood(node_id: str, limit: int = 20) -> dict:
     return {"center": nm.get(node_id, node_id), "relationships": [f"{nm.get(e['source'], e['source'])} -[{e['type']}]-> {nm.get(e['target'], e['target'])}" for e in r["edges"]],
             "truncated": r["truncated"], "kinds": sorted({n["_labels"][0] for n in r["nodes"]})}
 
+
+
+@mcp.tool()
+def what_connects(a: str, b: str) -> dict:
+    """The shortest chains of facts linking two things: recipe, ingredient, product (id or barcode) or allergen (allergen_milk, allergen_gluten…).
+    Use it to explain WHY: why a recipe is not safe for an allergy, how a product relates to a recipe, what two recipes share. Only reviewed facts count;
+    paths are at most 5 steps, and 'no connection' is a real answer."""
+    r = _call("get", "/v1/graph/connect", params={"a": a, "b": b})
+    if "error" in r:
+        return r
+    return {"from": r["from"]["name"], "to": r["to"]["name"], "steps": r["hops"], "chains": [p["text"] for p in r["paths"]],
+            "note": "No connection within 5 steps through reviewed facts." if not r["paths"] else "Each chain is one shortest path in the graph (ALL SHORTEST)."}
 
 def main() -> None:
     mcp.run(transport="stdio")

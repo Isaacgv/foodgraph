@@ -144,3 +144,43 @@ test("cypher console: your own read-only queries, as a table and as a graph", as
   const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(a11y.violations.map((v) => v.id)).toEqual([]);
 });
+
+test("what connects them: shortest chains of reviewed facts between two things", async ({ page }) => {
+  await open(page, "#/graph");
+  await expect(page.getByRole("heading", { name: "What connects them?" })).toBeVisible();
+  const chains = page.locator(".paths li");
+  await expect(chains).toHaveCount(2);                                                                    // pancakes → milk: butter and milk
+  await expect(chains.nth(1)).toContainText("uses 300 ml of");
+  await expect(chains.nth(1)).toContainText("contains the allergen");
+  await page.getByRole("button", { name: "Banana and pancakes" }).click();
+  await expect(page.getByText(/shortest chains of 4 steps between Banana and Fluffy pancakes/)).toBeVisible();   // not through the pending suggestion
+  await page.getByRole("combobox", { name: "To", exact: true }).selectOption("allergen_egg");
+  await page.getByRole("combobox", { name: "From", exact: true }).selectOption({ label: "Garlic and olive oil pasta" });
+  await page.getByRole("button", { name: "Find the connection" }).click();
+  await expect(page.getByText(/No connection between Garlic and olive oil pasta and Egg within 5 steps/)).toBeVisible();
+  await expect(page.getByRole("img", { name: /Graph of the shortest paths/ })).toHaveCount(0);
+  const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+});
+
+test("footer says how fresh the data is", async ({ page }) => {
+  await open(page, "#/home");
+  const f = page.locator("footer .fresh");
+  await expect(f).toContainText(/Data fetched \d{1,2} \w{3} \d{4}/);
+  await expect(f).toContainText(/Newest price observed .*; \d+ of \d+ prices are from the year before the fetch/);
+});
+
+test("a typo in the pantry is suggested, never added by itself", async ({ page }) => {
+  await open(page, "#/home");
+  const box = page.getByLabel("What is in your kitchen?");
+  await box.fill("bananna");
+  const list = page.getByRole("list", { name: "Matching ingredients" });
+  await expect(list.getByRole("button", { name: /Banana close spelling: did you mean this\?/ })).toBeVisible();
+  await box.press("Enter");                                                                                // Enter keeps what you typed, unresolved
+  await expect(page.getByRole("button", { name: "Remove bananna" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove Banana", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Remove bananna" }).click();
+  await box.fill("bananna");
+  await list.getByRole("button", { name: /Banana close spelling/ }).click();                             // only your click makes it Banana
+  await expect(page.getByRole("button", { name: "Remove Banana", exact: true })).toBeVisible();
+});
