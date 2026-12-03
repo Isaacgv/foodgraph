@@ -36,7 +36,7 @@ export default function Pantry({ items, onChange, onDiscover }: { items: PantryI
         {text.trim().length >= 2 && (sugg.length > 0 || unknown) && (
           <ul aria-label="Matching ingredients">
             {sugg.map((s) => (
-              <li key={s.id}><button onClick={() => add({ id: s.id, name: s.name })}>{emoji(s.id)} {s.name} <span className="muted small">{s.match === "exact" ? "exact match" : "similar"}</span></button></li>
+              <li key={s.id}><button onClick={() => add({ id: s.id, name: s.name })}>{emoji(s.id)} {s.name} <span className="muted small">{s.match === "exact" ? "exact match" : s.match === "spelling" ? "close spelling: did you mean this?" : "similar"}</span></button></li>
             ))}
             {unknown && <li><button onClick={() => onDiscover(text.trim())}>🔎 “{text.trim()}” is not in the graph: discover it from sources</button></li>}
           </ul>

@@ -9,8 +9,8 @@
   "swap_hints_expected": 23,
   "swap_hints_found": 23,
   "unknown_food_listed_as_unresolved": 1,
-  "latency_ms_p50": 36.5,
-  "latency_ms_p95": 45.0
+  "latency_ms_p50": 37.7,
+  "latency_ms_p95": 42.6
  },
  "swap_context_rules": {
   "recipe_line_x_swap_pairs": 85,
