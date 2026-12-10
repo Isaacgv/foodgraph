@@ -61,7 +61,7 @@ To start a new domain: copy the repository, rename the node labels in `backend/g
 ## Running everything
 
 ```bash
-pytest -q                                   # 129 tests, about 35 s
+pytest -q                                   # 131 tests, about 35 s
 (cd frontend && npx playwright test)        # browser journey, accessibility, mobile (needs Google Chrome)
 python evaluation/run_eval.py               # regenerates docs/evaluation.md
 scripts/verify_clean_clone.sh --e2e         # installs from scratch in a temp copy and runs both

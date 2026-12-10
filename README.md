@@ -199,7 +199,7 @@ swap            only_valid_for
 sub_egg_banana  ["Cakes, muffins and quick breads"]
 ```
 
-- **Run the checks:** `pytest -q` (129 tests, including Cypher examples, shortest paths, source impact, the README's Relate CLI query, review transactions and the MCP server over stdio) and `cd frontend && npx playwright test` (20 browser tests); `scripts/verify_clean_clone.sh --e2e` installs from scratch in a temporary copy and runs both.
+- **Run the checks:** `pytest -q` (131 tests, including Cypher examples, shortest paths, source impact, the README's Relate CLI query, review transactions and the MCP server over stdio) and `cd frontend && npx playwright test` (21 browser tests); `scripts/verify_clean_clone.sh --e2e` installs from scratch in a temporary copy and runs both.
 
 ## Why it is different
 
