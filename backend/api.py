@@ -270,7 +270,7 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
 
     @app.post("/v1/demo/session")
     async def demo_session(request: Request):
-        rate("session:" + (request.client.host if request.client else "x"), 20, 60)
+        rate("session:" + (request.client.host if request.client else "x"), int(os.environ.get("FOODGRAPH_SESSIONS_PER_MINUTE") or 20), 60)
         def run(_c):
             ws, token = state["ws"].create()
             return {"workspace_id": ws, "token": token, "role": "contributor", "note": "Isolated copy of the graph. Your writes stay here. Reset deletes them."}
@@ -425,6 +425,15 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
     @app.get("/v1/allergens")
     async def allergens(x_workspace: str | None = Header(None)):
         return await on_graph(lambda c: {"allergens": c.adapter._rows("MATCH (a:Allergen) RETURN a.id AS id, a.code AS code, a.name AS name ORDER BY a.name", purpose="The 14 EU allergens")}, x_workspace)
+
+    @app.get("/v1/sources/impact")
+    async def sources_with_swaps(x_workspace: str | None = Header(None)):
+        return await on_graph(lambda c: {"sources": c.adapter.swap_sources()}, x_workspace)
+
+    @app.get("/v1/sources/{source_id}/impact")
+    async def source_impact(source_id: str, x_workspace: str | None = Header(None)):
+        """What if this source were wrong? Read-only: the swaps that would lose their only source and the recipes that would stop offering them."""
+        return await on_graph(lambda c: c.adapter.source_impact(source_id), x_workspace, log=True)
 
     @app.get("/v1/graph/{node_id}")
     async def graph_node(node_id: str, limit: int = 40, x_workspace: str | None = Header(None)):

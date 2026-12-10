@@ -145,6 +145,20 @@ test("cypher console: your own read-only queries, as a table and as a graph", as
   expect(a11y.violations.map((v) => v.id)).toEqual([]);
 });
 
+test("what if a source were wrong: swaps that would lose their only source", async ({ page }) => {
+  await open(page, "#/graph");
+  await expect(page.getByRole("heading", { name: "What if a source were wrong?" })).toBeVisible();
+  const panel = page.locator("section.impact");
+  await expect(panel.getByText(/3 of 5 swaps/)).toBeVisible();                                           // the NDSU sheet hosted by Purdue
+  await expect(panel.locator(".impact-list li")).toHaveCount(5);
+  await expect(panel.locator(".tag.bad")).toHaveCount(3);
+  await expect(panel.locator(".impact-list li").filter({ hasText: "White sugar → Honey" })).toContainText("Rice pudding");
+  await panel.getByRole("combobox", { name: "Source" }).selectOption("src_ncsu_egg");
+  await expect(panel.getByText("No swap depends on this source alone.")).toBeVisible();
+  const a11y = await new AxeBuilder({ page }).include("section.impact").withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+});
+
 test("what connects them: shortest chains of reviewed facts between two things", async ({ page }) => {
   await open(page, "#/graph");
   await expect(page.getByRole("heading", { name: "What connects them?" })).toBeVisible();

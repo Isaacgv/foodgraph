@@ -115,3 +115,6 @@ td select { font-size: .85rem; padding: 6px 8px; min-width: 150px; max-width: 10
 
 /* data freshness in the footer */
 .fresh { margin: 4px 0 8px; }
+.impact-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.impact-list li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.impact label select { display: block; width: 100%; max-width: 100%; margin-top: 4px; }

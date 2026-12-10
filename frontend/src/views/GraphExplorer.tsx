@@ -3,6 +3,7 @@ import type { GEdge, GNode } from "../api";
 import type { Nav } from "../App";
 import ConnectPanel from "../components/ConnectPanel";
 import CypherConsole from "../components/CypherConsole";
+import SourceImpactPanel from "../components/SourceImpactPanel";
 import GraphCanvas, { Legend } from "../components/GraphCanvas";
 
 const STARTS = [
@@ -24,6 +25,7 @@ export default function GraphExplorer({ nav, initial }: { nav: Nav; initial?: st
       </section>
       {sel && <NodeDrawer sel={sel} close={() => setSel(null)} nav={nav} />}
       <ConnectPanel />
+      <SourceImpactPanel />
       <CypherConsole />
     </div>
   );

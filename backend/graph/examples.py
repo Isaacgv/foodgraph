@@ -59,4 +59,10 @@ EXAMPLES: list[tuple[str, dict, str]] = [
      "MATCH p = ALL SHORTEST (a)(()-[:REQUIRES|REFERS_TO|INSTANCE_OF|IN_CONTEXT|HAS_SUBSTITUTION|REPLACEMENT|VALID_FOR|CONTAINS_ALLERGEN]-"
      "(x WHERE x.status IS NULL OR x.status = 'approved')){1,5}(b) "
      "RETURN length(p) AS hops, [n IN nodes(p) | coalesce(n.title, n.name)] AS via"),
+    ("What if a source were wrong? The swaps that would lose their only source, and the recipes that offer them", {"src": "src_purdue_hhs784"},
+     "MATCH (src:Source {id: $src})<-[:SUPPORTED_BY]-(s:Substitution {status: 'approved'})<-[:HAS_SUBSTITUTION]-(i:Ingredient) "
+     "WHERE NOT EXISTS { MATCH (s)-[:SUPPORTED_BY]->(o:Source) WHERE o <> src } "
+     "OPTIONAL MATCH (r:Recipe)-[:REQUIRES]->(ri:RecipeIngredient)-[:REFERS_TO]->(i) "
+     "WHERE EXISTS { MATCH (s)-[:VALID_FOR]->(c:CulinaryContext) WHERE EXISTS { (r)-[:IN_CONTEXT]->(c) } OR EXISTS { (ri)-[:IN_CONTEXT]->(c) } } "
+     "RETURN s.id AS swap_without_another_source, i.name AS replaces, collect(DISTINCT r.title) AS recipes_that_offer_it ORDER BY swap_without_another_source"),
 ]

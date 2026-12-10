@@ -10,7 +10,7 @@ export default defineConfig({
   outputDir: "./e2e/.results",
   webServer: [
     {
-      command: "bash -c 'cd .. && .venv/bin/python -m backend.graph.seed .e2e-seed/foodgraph.rl >/dev/null && FOODGRAPH_SEED=.e2e-seed/foodgraph.rl FOODGRAPH_RUN_DIR=.e2e-run .venv/bin/uvicorn backend.api:app --port 8101'",
+      command: "bash -c 'cd .. && .venv/bin/python -m backend.graph.seed .e2e-seed/foodgraph.rl >/dev/null && FOODGRAPH_SEED=.e2e-seed/foodgraph.rl FOODGRAPH_RUN_DIR=.e2e-run FOODGRAPH_SESSIONS_PER_MINUTE=200 .venv/bin/uvicorn backend.api:app --port 8101'",
       url: "http://127.0.0.1:8101/health", reuseExistingServer: false, timeout: 60_000,
     },
     { command: "FOODGRAPH_API=http://127.0.0.1:8101 npx vite --port 5181 --strictPort", url: "http://localhost:5181", reuseExistingServer: false, timeout: 60_000 },

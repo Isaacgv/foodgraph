@@ -69,6 +69,21 @@ def phrase_path(steps: list[dict], rels: list[dict]) -> dict:
     return {"things": things, "verbs": verbs, "text": text}
 
 
+# What if a source were wrong? Walk back from a Source to the approved swaps it backs, count who else backs each one,
+# and find the recipes that offer it (the swap is documented for the recipe's dish kind or the line's own).
+SOURCE_IMPACT_QUERY = """MATCH (src:Source {id: $src})<-[:SUPPORTED_BY]-(s:Substitution {status: 'approved'})<-[:HAS_SUBSTITUTION]-(i:Ingredient)
+OPTIONAL MATCH (s)-[:SUPPORTED_BY]->(o:Source) WHERE o <> src
+WITH s, i, collect(DISTINCT o.publisher) AS still_backed_by
+OPTIONAL MATCH (s)-[rep:REPLACEMENT]->(j:Ingredient)
+WITH s, i, still_backed_by, j ORDER BY rep.idx
+WITH s, i, still_backed_by, collect(j.name) AS replacement
+OPTIONAL MATCH (r:Recipe)-[:REQUIRES]->(ri:RecipeIngredient)-[:REFERS_TO]->(i)
+WHERE EXISTS { MATCH (s)-[:VALID_FOR]->(c:CulinaryContext) WHERE EXISTS { (r)-[:IN_CONTEXT]->(c) } OR EXISTS { (ri)-[:IN_CONTEXT]->(c) } }
+RETURN s.id AS swap, i.name AS replaces, replacement, still_backed_by, size(still_backed_by) = 0 AS loses_its_only_source,
+       collect(DISTINCT r.title) AS offered_in
+ORDER BY loses_its_only_source DESC, swap"""
+
+
 class GraphAdapter:
     def __init__(self, database: str, read_only: bool = False):
         self._conn = relate.connect(database=database, read_only=read_only)
@@ -167,6 +182,29 @@ class GraphAdapter:
 
     def ping(self) -> bool:
         return bool(self._rows("RETURN 1 AS ok"))
+
+    # ---- impact: what if a source were wrong? ------------------------------------------
+    def swap_sources(self) -> list[dict]:
+        return self._rows("""MATCH (src:Source)<-[:SUPPORTED_BY]-(s:Substitution {status: 'approved'})
+                             RETURN src.id AS id, src.title AS title, src.publisher AS publisher, count(s) AS swaps ORDER BY publisher, title""",
+                          purpose="Sources that back approved swaps")
+
+    def source_impact(self, source_id: str) -> dict:
+        """Read-only what-if: if this source were withdrawn, which approved swaps lose their only source and which recipes stop offering them.
+        A swap backed by another source too stays. 'Offered in' uses the app's own rule: the swap is documented for the recipe's or the line's dish kind."""
+        src = self._rows("MATCH (s:Source {id: $id}) RETURN properties(s) AS p", {"id": source_id}, "Find the source")
+        if not src:
+            raise NotFound(source_id)
+        rows = self._rows(SOURCE_IMPACT_QUERY, {"src": source_id}, "Swaps this source backs, who else backs them, and the recipes that offer them")
+        swaps = [{"id": r["swap"], "replaces": r["replaces"], "with": r["replacement"], "still_backed_by": r["still_backed_by"],
+                  "loses_its_only_source": r["loses_its_only_source"], "offered_in": sorted(r["offered_in"])} for r in rows]
+        lost = [s for s in swaps if s["loses_its_only_source"]]
+        p = src[0]["p"]
+        return {"source": {k: p.get(k) for k in ("id", "title", "publisher", "url", "kind", "retrieved")},
+                "swaps": swaps,
+                "summary": {"swaps": len(swaps), "would_lose_only_source": len(lost), "still_backed": len(swaps) - len(lost),
+                            "recipes_that_would_stop_offering_a_swap": sorted({t for s in lost for t in s["offered_in"]})},
+                "note": "Nothing is changed: this only reads the graph. Pending suggestions are not counted."}
 
     def stats(self) -> dict:
         nodes = {r["l"]: r["n"] for r in self._rows("MATCH (n) RETURN labels(n)[0] AS l, count(*) AS n ORDER BY l")}

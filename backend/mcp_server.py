@@ -227,6 +227,21 @@ def what_connects(a: str, b: str) -> dict:
     return {"from": r["from"]["name"], "to": r["to"]["name"], "steps": r["hops"], "chains": [p["text"] for p in r["paths"]],
             "note": "No connection within 5 steps through reviewed facts." if not r["paths"] else "Each chain is one shortest path in the graph (ALL SHORTEST)."}
 
+@mcp.tool()
+def impact_of_source(source_id: str = "") -> dict:
+    """What if a source were wrong? For a source that backs swaps (e.g. src_purdue_hhs784), lists the approved swaps that would lose their ONLY
+    source and the recipes that would stop offering them; swaps backed by another source too stay. Read-only. Call with no id to list the sources."""
+    if not source_id:
+        r = _call("get", "/v1/sources/impact")
+        return r if "error" in r else {"sources": [{"id": x["id"], "publisher": x["publisher"], "swaps": x["swaps"]} for x in r["sources"]]}
+    r = _call("get", f"/v1/sources/{source_id}/impact")
+    if "error" in r:
+        return r
+    return {"source": r["source"]["publisher"], "title": r["source"]["title"], **r["summary"],
+            "swaps": [{"replaces": s["replaces"], "with": s["with"], "loses_its_only_source": s["loses_its_only_source"],
+                       "still_backed_by": s["still_backed_by"], "offered_in": s["offered_in"]} for s in r["swaps"]], "note": r["note"]}
+
+
 def main() -> None:
     mcp.run(transport="stdio")
 

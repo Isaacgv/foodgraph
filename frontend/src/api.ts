@@ -39,6 +39,12 @@ export interface Freshness {
   prices: { total: number; oldest: string | null; newest: string | null; since: string | null; in_the_year_before_fetch: number };
 }
 export interface PathStep { key: string; id: string; label: string; name: string }
+export interface SourceImpact {
+  source: { id: string; title: string; publisher: string; url: string; kind: string; retrieved: string };
+  swaps: { id: string; replaces: string; with: string[]; still_backed_by: string[]; loses_its_only_source: boolean; offered_in: string[] }[];
+  summary: { swaps: number; would_lose_only_source: number; still_backed: number; recipes_that_would_stop_offering_a_swap: string[] };
+  note: string; queries?: QueryInfo[];
+}
 export interface Connection {
   from: { id: string; label: string; name: string }; to: { id: string; label: string; name: string }; hops: number | null; max_hops: number;
   paths: { steps: PathStep[]; rels: { type: string; forward: boolean }[]; things: PathStep[]; verbs: string[]; text: string }[];
@@ -99,6 +105,8 @@ export const api = {
   contributions: () => call<{ contributions: Contribution[]; viewer: { role: string | null; user: string | null } }>("/v1/contributions"),
   contribute: (b: object) => post<{ contribution_id: string; substitution_id: string; status: string; note: string }>("/v1/contributions", b),
   connect: (a: string, b: string) => call<Connection>("/v1/graph/connect" + qs({ a, b })),
+  swapSources: () => call<{ sources: { id: string; title: string; publisher: string; swaps: number }[] }>("/v1/sources/impact"),
+  sourceImpact: (id: string) => call<SourceImpact>(`/v1/sources/${encodeURIComponent(id)}/impact`),
   allergens: () => call<{ allergens: { id: string; code: string; name: string }[] }>("/v1/allergens"),
   cypherExamples: () => call<{ examples: CypherExample[]; limits: { max_rows: number; timeout_s: number } }>("/v1/cypher/examples"),
   cypher: (query: string, params: Record<string, unknown>) => post<CypherResult>("/v1/cypher", { query, params }),
