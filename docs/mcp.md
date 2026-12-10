@@ -14,6 +14,7 @@
 | `product_info(barcode_or_name)` | a real product: dated price and history, allergens, lactose-free label, additives with class, declared origin or "unknown", alternatives |
 | `graph_neighborhood(node_id)` | the typed relationships around a node, which shows why an answer holds |
 | `what_connects(a, b)` | every shortest chain of reviewed facts between two things (recipe, ingredient, product, allergen), as sentences; "no connection within 5 steps" is a real answer |
+| `impact_of_source(source_id)` | what if a source were wrong: the approved swaps that would lose their only source and the recipes that would stop offering them (no id lists the sources) |
 
 `avoid` accepts: milk, lactose, gluten, nuts, peanuts, egg, soybeans, fish, sesame-seeds, colourings.
 

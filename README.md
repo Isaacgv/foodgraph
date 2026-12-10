@@ -57,7 +57,7 @@ flowchart TB
 | Source            | 9     | Suggestion                     | 2       |
 | Allergen (EU 14)  | 14    |                                |         |
 
-- **What Relate does for us:** parameterised Cypher (pantry ranking, "which swaps are valid in this dish", provenance, price history, review state), the `ALL SHORTEST` path selector (*What connects them?*, below), uniqueness constraints, a full-text index for ingredient names (with Lucene fuzzy terms as a last resort, so *bananna* suggests banana but *salmon* never becomes almond milk), `MERGE` for idempotent loading, and real transactions (approving a suggestion writes the review, the new status and the link together). All Cypher lives in one module, [`backend/graph/adapter.py`](backend/graph/adapter.py). **Graph for knowledge, Python for arithmetic:** unit conversion, scaling, nutrition and cost are deterministic, unit-tested code.
+- **What Relate does for us:** parameterised Cypher (pantry ranking, "which swaps are valid in this dish", provenance, price history, review state), the `ALL SHORTEST` path selector (*What connects them?*, below), provenance followed backwards (*What if a source were wrong?*), uniqueness constraints, a full-text index for ingredient names (with Lucene fuzzy terms as a last resort, so *bananna* suggests banana but *salmon* never becomes almond milk), `MERGE` for idempotent loading, and real transactions (approving a suggestion writes the review, the new status and the link together). All Cypher lives in one module, [`backend/graph/adapter.py`](backend/graph/adapter.py). **Graph for knowledge, Python for arithmetic:** unit conversion, scaling, nutrition and cost are deterministic, unit-tested code.
 
 ```mermaid
 flowchart LR
@@ -111,13 +111,17 @@ Or, without the web app, ask the graph directly:
 python scripts/cypher.py --example 4        # which swaps are valid for pancakes
 ```
 
-**Ask the graph in Cypher, inside the app.** On **How it connects**, write any read-only query (or start from 18 examples) and see the rows, or the nodes and relationships as a graph. It runs on your own sandbox, so the suggestions you approved are there; anything that would change the graph is refused, and it stops after 2 seconds and 200 rows.
+**Ask the graph in Cypher, inside the app.** On **How it connects**, write any read-only query (or start from 19 examples) and see the rows, or the nodes and relationships as a graph. It runs on your own sandbox, so the suggestions you approved are there; anything that would change the graph is refused, and it stops after 2 seconds and 200 rows.
 
 ![Your own Cypher in the app, shown as a graph](docs/images/16-cypher-console.png)
 
 **What connects them?** On the same page, pick any two things (a recipe, an ingredient, an allergen) and Relate returns every shortest chain of facts between them with `ALL SHORTEST`, written as sentences: *"Fluffy pancakes uses 300 ml of Semi-skimmed milk contains the allergen Milk"*. Only reviewed facts count: banana and pancakes connect because both are batter dishes, not through the banana-for-pancakes suggestion still waiting for review; approve it in your sandbox and the chain gets one step shorter. Allergens and products may only be an end, so they cannot link unrelated things. Also `--example 18` and the MCP tool `what_connects`.
 
 ![What connects them: shortest chains between two things](docs/images/17-what-connects.png)
+
+**What if a source were wrong?** Below it, pick one of the pages behind the swaps and the graph is walked backwards: which swaps would lose their *only* source, and which recipes would stop offering them. For the NDSU sheet hosted by Purdue, 3 of its 5 swaps have no other source and 7 recipes would lose one; every egg swap survives losing any single egg source. Nothing is changed, it only reads. Also `--example 19` and the MCP tool `impact_of_source`.
+
+![What if a source were wrong: swaps that would lose their only source](docs/images/18-source-impact.png)
 
 **Or from the terminal** (read-only, safe while the app runs):
 
@@ -195,7 +199,7 @@ swap            only_valid_for
 sub_egg_banana  ["Cakes, muffins and quick breads"]
 ```
 
-- **Run the checks:** `pytest -q` (123 tests, including Cypher examples, shortest paths, the README's Relate CLI query, review transactions and the MCP server over stdio) and `cd frontend && npx playwright test` (19 browser tests); `scripts/verify_clean_clone.sh --e2e` installs from scratch in a temporary copy and runs both.
+- **Run the checks:** `pytest -q` (129 tests, including Cypher examples, shortest paths, source impact, the README's Relate CLI query, review transactions and the MCP server over stdio) and `cd frontend && npx playwright test` (20 browser tests); `scripts/verify_clean_clone.sh --e2e` installs from scratch in a temporary copy and runs both.
 
 ## Why it is different
 
@@ -241,6 +245,7 @@ Both return the same five rows (flax + water, and water + oil + baking powder; b
 It gets wider from there:
 
 - **"What connects them?"** is one `ALL SHORTEST` pattern over ten relationship types, skipping unreviewed nodes during the search. In SQL it is a recursive query over a union of ten link tables, with your own cycle check and your own code to keep every tie for shortest.
+- **"What if a source were wrong?"** is one walk from a source back to swaps and recipes, with a count of the other sources on the way. In SQL it is a chain of joins through the link tables plus a subquery per swap to count its other sources.
 - **A new kind of link** (say, a product *replaces* another) is a new relationship type added to one list in Cypher; in SQL it is a new table, and a new arm in every union that should follow it.
 - **Unknown stays unknown.** A product with no allergen data has no `DECLARES_ALLERGEN` edge, so "declares milk" and "no data" can never be confused with a `NULL` in a column.
 

@@ -141,6 +141,20 @@ Three decisions, each measured on this graph:
 
 `GraphAdapter.connection` runs it with a 2 s `statement_timeout`, drops walks that differ only by a parallel relationship, and words each path ("uses 300 ml of", "contains the allergen"). `tests/test_connect.py` checks that approving the suggestion in a sandbox shortens the chain from 4 to 3 steps while the shared graph is unchanged.
 
+**What if a source were wrong?** Provenance is only useful if you can follow it backwards. From one `Source`, walk to the approved swaps it backs, count who else backs each one, and find the recipes that offer it:
+
+```cypher
+MATCH (src:Source {id: $src})<-[:SUPPORTED_BY]-(s:Substitution {status: 'approved'})<-[:HAS_SUBSTITUTION]-(i:Ingredient)
+OPTIONAL MATCH (s)-[:SUPPORTED_BY]->(o:Source) WHERE o <> src
+WITH s, i, collect(DISTINCT o.publisher) AS still_backed_by
+OPTIONAL MATCH (r:Recipe)-[:REQUIRES]->(ri:RecipeIngredient)-[:REFERS_TO]->(i)
+WHERE EXISTS { MATCH (s)-[:VALID_FOR]->(c:CulinaryContext)
+               WHERE EXISTS { (r)-[:IN_CONTEXT]->(c) } OR EXISTS { (ri)-[:IN_CONTEXT]->(c) } }
+RETURN s.id, i.name, still_backed_by, size(still_backed_by) = 0 AS loses_its_only_source, collect(DISTINCT r.title) AS offered_in
+```
+
+For the NDSU sheet hosted by Purdue it answers in about 15 ms: 3 of its 5 swaps (milk → water + butter, sugar → brown sugar, sugar → honey) have no other source, and 7 recipes would stop offering one; the other 2 are also backed by UC ANR. Every egg swap survives losing any one of the three egg sources. It only reads: nothing is withdrawn. `tests/test_source_impact.py` checks that "offered in" matches, for all 18 approved swap–source links, exactly what each recipe page offers.
+
 The web app shows the Cypher that ran for each answer under **How Relate answered this**; the MCP server's `graph_neighborhood` tool shows the typed relationships around any node.
 
 ## 4. What is done in Cypher and what is not (on purpose)
