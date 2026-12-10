@@ -12,6 +12,23 @@ test("home explains the product and starts from a pantry", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Fluffy pancakes" })).toBeVisible();
 });
 
+test("home: a real chain from the graph you can click, and recipe cards with cost and allergens", async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole("heading", { name: "What is in your kitchen?" })).toHaveCount(1);
+  await expect(page.locator('label[for="pantry-input"]')).toHaveClass(/sr-only/);                        // one visible title; the field keeps its label for screen readers
+  await expect(page.getByLabel("What is in your kitchen?")).toBeVisible();
+  const chain = page.getByRole("group", { name: /A real chain from the graph/ });
+  await expect(chain).toBeVisible();
+  await expect(chain.getByRole("button")).toHaveCount(8);
+  const card = page.locator(".grid.cols > button", { hasText: "Fluffy pancakes" });
+  await expect(card).toContainText("€0.29 per serving");
+  await expect(card).toContainText("contains milk");
+  const a11y = await new AxeBuilder({ page }).include(".hero").include(".grid.cols").withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(a11y.violations.map((v) => v.id)).toEqual([]);
+  await chain.getByRole("button", { name: /Farine de blé Type 55/ }).press("Enter");               // keyboard works too
+  await expect(page.getByRole("heading", { name: /Farine de blé Type 55/ })).toBeVisible();
+});
+
 test("main journey: scale, swap an egg, see recalculated nutrition and cost, evidence and graph", async ({ page }) => {
   await open(page, "#/recipe/rec_pancakes");
   await expect(page.getByRole("heading", { name: "Fluffy pancakes" })).toBeVisible();

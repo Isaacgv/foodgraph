@@ -5,7 +5,7 @@ import { emoji } from "../ui";
 export interface PantryItem { id?: string; text?: string; name: string }
 
 // Pantry editor: type to search the canonical ingredients (exact name/alias first, then full-text). Text the graph does not know is kept as a free entry.
-export default function Pantry({ items, onChange, onDiscover }: { items: PantryItem[]; onChange: (i: PantryItem[]) => void; onDiscover: (q: string) => void }) {
+export default function Pantry({ items, onChange, onDiscover, hideLabel = false }: { items: PantryItem[]; onChange: (i: PantryItem[]) => void; onDiscover: (q: string) => void; hideLabel?: boolean }) {
   const [text, setText] = useState("");
   const [sugg, setSugg] = useState<{ id: string; name: string; match: string }[]>([]);
   const [unknown, setUnknown] = useState(false);
@@ -29,7 +29,7 @@ export default function Pantry({ items, onChange, onDiscover }: { items: PantryI
   };
   return (
     <div>
-      <label htmlFor="pantry-input">What is in your kitchen?</label>
+      <label htmlFor="pantry-input" className={hideLabel ? "sr-only" : undefined}>What is in your kitchen?</label>
       <div className="sugg">
         <input id="pantry-input" type="search" autoComplete="off" placeholder="flour, milk, bananas…" value={text}
           onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") onEnter(); }} />

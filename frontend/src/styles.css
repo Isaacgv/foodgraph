@@ -118,3 +118,27 @@ td select { font-size: .85rem; padding: 6px 8px; min-width: 150px; max-width: 10
 .impact-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
 .impact-list li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .impact label select { display: block; width: 100%; max-width: 100%; margin-top: 4px; }
+
+/* home: the hero shows one real chain from the graph */
+.hero-body { display: grid; gap: 10px 22px; align-items: center; }
+.hero-hint { font-size: .85rem; color: #ffffff !important; margin: .8em 0 0 !important; }
+.hero-graph { display: none; width: 100%; max-width: 640px; height: auto; justify-self: end; overflow: visible; }
+@media (min-width: 760px) { .hero-body { grid-template-columns: minmax(0, 1fr) minmax(0, 640px); } .hero-graph { display: block; } }
+.hg-edge line { stroke: #f3c34f; stroke-width: 2; stroke-dasharray: 6 5; animation: hg-flow 1.2s linear infinite; }
+.hg-edge text { fill: #ffffff; font-size: 13px; font-weight: 600; }
+.hg-edge, .hg-node { opacity: 0; animation: hg-in .45s ease-out forwards; }
+.hg-edge { animation-name: hg-in; }
+.hg-node { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.hg-node rect { fill: #ffffff; stroke: #f3c34f; stroke-width: 2; transition: fill .15s; }
+.hg-node text { fill: #2b2118; font-size: 14px; font-weight: 700; pointer-events: none; }
+.hg-node.hg-pantry rect, .hg-node.hg-price rect { fill: #f3c34f; stroke: #ffffff; }
+.hg-node.hg-swap rect { fill: #fff1cf; }
+.hg-node.hg-source rect { fill: #e2f2e8; }
+.hg-node:hover rect, .hg-node:focus-visible rect { fill: #ffe7a8; stroke: #ffffff; stroke-width: 3; }
+.hg-node:focus-visible { outline: none; }
+@keyframes hg-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes hg-flow { to { stroke-dashoffset: -22; } }
+@media (prefers-reduced-motion: reduce) { .hg-edge, .hg-node { animation: none; opacity: 1; } .hg-edge line { animation: none; } }
+/* home: recipe cards say what a serving costs and what it contains */
+.card-cost { display: block; font-weight: 800; font-size: 1.05rem; margin-top: 6px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }

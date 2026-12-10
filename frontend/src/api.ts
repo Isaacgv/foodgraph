@@ -39,6 +39,10 @@ export interface Freshness {
   prices: { total: number; oldest: string | null; newest: string | null; since: string | null; in_the_year_before_fetch: number };
 }
 export interface PathStep { key: string; id: string; label: string; name: string }
+export interface RecipeSummary {
+  id: string; title: string; servings: number; minutes: number | null; cuisine: string; status?: string;
+  cost_per_serving_eur?: number | null; cost_complete?: boolean; dietary_labels?: string[]; contains_allergens?: string[];
+}
 export interface SourceImpact {
   source: { id: string; title: string; publisher: string; url: string; kind: string; retrieved: string };
   swaps: { id: string; replaces: string; with: string[]; still_backed_by: string[]; loses_its_only_source: boolean; offered_in: string[] }[];
@@ -91,7 +95,7 @@ export const api = {
   reset: () => post<{ reset: boolean }>("/v1/demo/reset"),
   stats: () => call<{ nodes: Record<string, number>; relationships: number; workspace: string | null; role: string | null; freshness: Freshness }>("/v1/stats"),
   ingredients: (q = "") => call<{ ingredients?: { id: string; name: string; category: string; status?: string }[]; matches?: { id: string; name: string; match: string; score: number }[]; found?: boolean; note?: string; queries?: QueryInfo[] }>("/v1/ingredients" + (q ? qs({ q }) : "")),
-  recipes: () => call<{ recipes: { id: string; title: string; servings: number; minutes: number | null; cuisine: string; status?: string }[] }>("/v1/recipes"),
+  recipes: (details = false) => call<{ recipes: RecipeSummary[] }>("/v1/recipes" + (details ? qs({ details: "true" }) : "")),
   search: (b: object) => post<SearchResult>("/v1/recipes/search", b),
   recipe: (id: string) => call<Calc>(`/v1/recipes/${id}`),
   calc: (id: string, b: object) => post<Calc>(`/v1/recipes/${id}/calculate`, b),

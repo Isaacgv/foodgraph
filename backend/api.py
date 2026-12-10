@@ -306,8 +306,22 @@ def create_app(seed_file: str | None = None, run_dir: str | None = None, fetch=N
         return await on_graph(run, x_workspace, log=True)
 
     @app.get("/v1/recipes")
-    async def recipes(x_workspace: str | None = Header(None)):
-        return await on_graph(lambda c: {"recipes": [{k: r.get(k) for k in ("id", "title", "servings", "minutes", "cuisine", "status")} for r in c.adapter.recipe_list()]}, x_workspace)
+    async def recipes(details: bool = False, x_workspace: str | None = Header(None)):
+        """All recipes. With details=true, also cost per serving (with whether every price is known), dietary labels and allergens, for the recipe cards."""
+        def run(c: Ctx):
+            out = []
+            for r in c.adapter.recipe_list():
+                item = {k: r.get(k) for k in ("id", "title", "servings", "minutes", "cuisine", "status")}
+                if details and r.get("status") != "draft":
+                    rec = c.adapter.recipe(r["id"])
+                    facts = recipe_facts(c.adapter, rec)
+                    lines = base_lines(rec, rec["servings"])
+                    cst = calc.cost(lines, facts, {}, date.today())
+                    item.update(diet_and_allergens(lines, facts), cost_per_serving_eur=round(cst["consumed_eur"] / rec["servings"], 2) if cst["coverage"]["priced"] else None,
+                                cost_complete=cst["complete"])
+                out.append(item)
+            return {"recipes": out}
+        return await on_graph(run, x_workspace)
 
     @app.post("/v1/recipes/search")
     async def recipe_search(req: schemas.SearchRequest, x_workspace: str | None = Header(None)):
