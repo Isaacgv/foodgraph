@@ -185,7 +185,7 @@ The code is `run_console` in [`backend/graph/adapter.py`](../backend/graph/adapt
 **From the terminal:**
 
 ```bash
-python scripts/cypher.py --examples          # 18 ready-made queries
+python scripts/cypher.py --examples          # 19 ready-made queries
 python scripts/cypher.py --example 4         # which swaps are valid for pancakes
 python scripts/cypher.py "MATCH (n) RETURN labels(n)[0] AS kind, count(*) AS n ORDER BY n DESC"
 python scripts/cypher.py --param ing=ing_egg "MATCH (i:Ingredient {id: \$ing})-[:HAS_SUBSTITUTION]->(s) RETURN s.id, s.status"

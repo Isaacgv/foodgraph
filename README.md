@@ -2,6 +2,8 @@
 
 **A knowledge graph of recipes, real supermarket products, dated prices, nutrition and sourced ingredient swaps, on an embedded Relate database, with a web app, an API and an MCP server for AI assistants. Every answer shows the evidence and the Cypher behind it.**
 
+**Demo video (1:56):** [Watch on YouTube](https://youtu.be/CuM-dcV8Wws)
+
 ![Recipes ranked from your pantry](docs/images/02-recipes-from-pantry.png)
 
 ## Use case
@@ -126,9 +128,19 @@ python scripts/cypher.py --example 4        # which swaps are valid for pancakes
 **Or from the terminal** (read-only, safe while the app runs):
 
 ```bash
-python scripts/cypher.py --examples          # 18 ready-made Cypher queries on your copy of the store
+python scripts/cypher.py --examples          # 19 ready-made Cypher queries on your copy of the store
 python scripts/explore_graph.py --open       # draws a query result with Relate's own visualisation helper (relate.viz + neo4j-viz)
 ```
+
+**Or with only the Relate CLI**, no Python and no app: the store is one file in the repository, so you can query it directly (tested with Relate CLI 1.5):
+
+```bash
+relate --read-only -d data/store/foodgraph.rl "MATCH (n) WITH count(n) AS nodes MATCH ()-[r]->() RETURN nodes, count(r) AS edges"
+relate --read-only -d data/store/foodgraph.rl "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY n DESC"
+relate --read-only -d data/store/foodgraph.rl "MATCH p = ALL SHORTEST (a:Ingredient {name:'Banana'})-[*..5]-(b:Recipe {title:'Fluffy pancakes'}) RETURN [n IN nodes(p) | coalesce(n.name, n.title, n.id)] AS chain"
+```
+
+The first returns 1,497 nodes and 2,643 relationships. The last finds one 3-hop chain, Banana → *Substitute egg with banana* → Pancakes → Fluffy pancakes, and it runs through a swap that is still **pending** review. That is why "What connects them?" in the app adds a filter to keep only reviewed facts: it shows five 4-step chains instead.
 
 ![Relate's own visualisation of the swap graph](docs/images/13-relate-viz.png)
 
@@ -142,7 +154,7 @@ It is one graph, and not only two-hop lookups. `--view journey` walks **seven ho
 
 Port taken? `foodgraph --port 8300`. The API alone is at `/docs` on the same port. **Changing the web app?** That needs **Node 22+**: `(cd frontend && npm install)` then `./scripts/dev.sh` (API :8100 and a live-reloading UI on http://localhost:5180; `API_PORT`/`UI_PORT` change them), and `npm run build:web` to refresh the built copy in `backend/web`. The store is already in the repository; to rebuild it from the seed files: `python -m backend.graph.seed`.
 
-Developed and tested on Linux. The core test suite also passed from a clean clone on Python 3.11, 3.12 and 3.13; the GitHub workflow has not run yet; macOS and Windows are untested.
+Developed and tested on Linux. The core test suite also passed from a clean clone on Python 3.11, 3.12 and 3.13. The GitHub workflow runs on every push: pytest on Python 3.11 and 3.12, the TypeScript check, the Playwright tests and a check that the built web app is up to date. macOS and Windows are untested.
 
 ## Where the data lives
 
@@ -177,7 +189,7 @@ It returns the 5 of the 20 recipes that are safe for a milk allergy: *Garlic and
 
 Not a mock-up: the app, the API and the MCP server all query a live Relate graph.
 
-- **Demo video** (under 2 minutes, recorded from this app): *link to be added.*
+- **Demo video** (1:56, recorded from this app): [Watch on YouTube](https://youtu.be/CuM-dcV8Wws)
 - **See the Cypher Relate ran for any answer:** on a recipe page open **How Relate answered this**. This is the real panel, with the parameters, rows and milliseconds:
 
 ![How Relate answered this](docs/images/12-how-relate-answered.png)
