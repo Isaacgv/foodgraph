@@ -10,6 +10,8 @@
 
 **The problem.** Everyday food decisions mix facts that live in different places and carry different levels of trust: *What can I cook with what I have? What will it cost, in money and in packs I must buy? What can I swap, and who says it works for this dish? Is it safe for me (allergies, lactose, colourings)?* Recipe sites do not know the products on the shelf; price sites do not know recipes; swap advice is stated without saying *where* it works or *who* says so.
 
+**What makes it different.** Most recipe tools filter invented data by ingredient names. Every fact in FoodGraph is real and traceable: products from Open Food Facts, dated prices from Open Prices, nutrition from Ciqual, and every swap is backed by a university extension source and reviewed before it is offered, only for the kinds of dish the source names.
+
 **Which relationships matter.** The answers are *paths with context*, not rows:
 
 | You ask                                          | The relationship that answers it                                                                                              |
