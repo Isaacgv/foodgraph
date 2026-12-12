@@ -90,6 +90,8 @@ RETURN s.id AS swap, c.name AS valid_because_dish_is, j.name AS use, rep.note AS
 
 ## Setup and run
 
+[![CI](https://github.com/Isaacgv/foodgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/Isaacgv/foodgraph/actions/workflows/ci.yml)
+
 Requirements: **Python 3.11+** and git. No Node, no API keys, no database server, no Docker: the Relate store and the built web app are both in the repository.
 
 ```bash
@@ -143,6 +145,13 @@ relate --read-only -d data/store/foodgraph.rl "MATCH p = ALL SHORTEST (a:Ingredi
 ```
 
 The first returns 1,497 nodes and 2,643 relationships. The last finds one 3-hop chain, Banana → *Substitute egg with banana* → Pancakes → Fluffy pancakes, and it runs through a swap that is still **pending** review. That is why "What connects them?" in the app adds a filter to keep only reviewed facts: it shows five 4-step chains instead.
+
+**Without cloning at all:** the Relate CLI can load the store from its GitHub URL into memory (nothing is kept), or serve it to an AI assistant through Relate's own read-only MCP server (`get_schema`, `read_cypher`):
+
+```bash
+relate --load https://raw.githubusercontent.com/Isaacgv/foodgraph/main/data/store/foodgraph.rl "MATCH (r:Recipe) RETURN r.title ORDER BY r.title"
+claude mcp add foodgraph-graph -- relate serve --database :memory: --load https://raw.githubusercontent.com/Isaacgv/foodgraph/main/data/store/foodgraph.rl --read-only --mcp stdio
+```
 
 ![Relate's own visualisation of the swap graph](docs/images/13-relate-viz.png)
 
